@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,70 +7,81 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Corp {
-  id        String    @id @default(uuid())
-  name      String
-  cnpj      String    @unique
-  user User[]
-  challenge Challenge[]
-  startup Startup[]
-  createdAt DateTime  @default(now())
-}
-
 model User {
-  id         String   @id @default(uuid())
-  name       String
-  email      String   @unique
-  password  String
-  role       Role
-  corpId  String?
-  corp    Corp? @relation(fields: [corpId], references: [id])
-  poc Poc[]
-  challenge Challenge[]
-  ideas     Idea[]
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  password String
+  role Role
+  companyId String
+  company Companies @relation(fields: [companyId], references: [id])
+  avatar String
+  ideas Idea[]
+  Comments Comments[]
+  evaluation Evaluations[]
 }
 
 enum Role {
   ADMIN
-  USUARIO
+  COMUM
   AVALIADOR
   GESTOR
 }
 
-model Challenge {
-  id          String    @id @default(uuid())
-  name        String
-  description   String
-  area        String
-  dateStart  DateTime
-  dateEnd     DateTime
-  stage       FunnelStagel @default(GERACAO)
-  public     Boolean   @default(false)
-  userId String
-  user User @relation(fields: [userId], references: [id])
-  corpId   String
-  corp     Corp   @relation(fields: [corpId], references: [id])
-  ideas      Idea[]
-  poc Poc[]
-  rating Float
-  createdAt   DateTime  @default(now())
+model Companies {
+  id String @id @default(uuid())
+  name String @unique
+  users User[]
+  challenges Challenges[]
+  ideas Idea[]
+  connections Connections[]
 }
 
+model Challenges {
+  id String @id @default(uuid())
+  name String
+  startDate DateTime
+  endDate DateTime 
+  area String
+  description String
+  type Type
+  companyId String
+  company Companies @relation(fields: [companyId], references: [id])
+  status Status
+  ideas Idea[]
+  connections Connections[]
+}
+
+enum Type {
+  PUBLICO
+  RESTRITO
+}
+
+enum Status {
+  ATIVO
+  INATIVO
+  PENDENTE
+}
 
 model Idea {
-  id          String    @id @default(uuid())
-  comment String
-  vote Int
-  userId   String
-  user     User  @relation(fields: [userId], references: [id])
-  challengeId   String
-  challenge     Challenge    @relation(fields: [challengeId], references: [id])
-  createdAt   DateTime   @default(now())
+  id String @id @default(uuid())
+  title String
+  description String
+  stage Stage
+  priority Priority
+  votes Int
+  createdAt DateTime @default(now())
+  authorId String
+  author User @relation(fields: [authorId], references: [id])
+  companyId String
+  company Companies @relation(fields: [companyId], references: [id])
+  challengeId String
+  challenge Challenges @relation(fields: [challengeId], references: [id])
+  comments Comments[]
+  evaluations Evaluations[]
 }
 
-enum FunnelStagel {
+enum Stage {
   GERACAO
   PRE_TRIAGEM
   IDEACAO
@@ -84,42 +89,87 @@ enum FunnelStagel {
   EXPERIMENTACAO
 }
 
+enum Priority {
+  ALTA
+  MEDIA
+  BAIXA
+}
+
+model Comments {
+  id String @id @default(uuid())
+  text String
+  timeStamp DateTime @default(now())
+  authorId String
+  author User @relation(fields: [authorId], references: [id])
+  ideaId String
+  idea Idea @relation(fields: [ideaId], references: [id])
+  evaluationsId String
+  evaluations Evaluations @relation(fields: [evaluationsId], references: [id])
+}
+
+model Evaluations {
+  id String @id @default(uuid())
+  stage Stage @default(PRE_TRIAGEM)
+  criteria ModelCriteria[]
+  comments Comments[]
+  ideaId String
+  idea Idea @relation(fields: [ideaId], references: [id])
+  evaluatorId String
+  evaluator User @relation(fields: [evaluatorId], references: [id])
+}
+
+model ModelCriteria {
+  id String @id @default(uuid())
+  name String
+  value Boolean
+  evaluationsId String
+  evaluations Evaluations @relation(fields: [evaluationsId], references: [id])
+}
+
 model Startup {
   id String @id @default(uuid())
   name String
   cnpj String
   segment String
-  problems String
-  technologies String
-  maturity Maturity
+  problem String
+  technology String
+  stage StageStartup
   location String
   founders String
   pitch String
   links String
-  corpId String
-  corp Corp @relation(fields: [corpId], references: [id])
-  poc Poc[]
-  createdAt   DateTime   @default(now())
+  connections Connections[]
 }
 
-enum Maturity {
+enum StageStartup {
   IDEACAO
   OPERACAO
   TRACAO
   ESCALA
-} 
+}
 
-model Poc {
+model Connections {
   id String @id @default(uuid())
-  title String
-  targets String
-  deadlines String
-  indicators String
-  userId String
-  user User @relation(fields: [userId], references: [id])
+  status StatusConnectios
+  history History[]
   challengeId String
-  challenge Challenge @relation(fields: [challengeId], references: [id])
+  challenges Challenges @relation(fields: [challengeId], references: [id])
   startupId String
   startup Startup @relation(fields: [startupId], references: [id])
-  createdAt   DateTime   @default(now())
+  companyId String
+  company Companies @relation(fields: [companyId], references: [id])
+}
+
+enum StatusConnectios {
+  INTERESSE
+  PENDENTE
+  NAO_INTERESSE
+}
+
+model History {
+  id String @id @default(uuid())
+  date DateTime 
+  action String
+  connectionsId String 
+  connections Connections @relation(fields: [connectionsId], references: [id])
 }
