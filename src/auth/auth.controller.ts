@@ -8,7 +8,7 @@ import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagg
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
-
+  
   // rota protegida: precisa estar logado (Admin ou Gestor)
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
