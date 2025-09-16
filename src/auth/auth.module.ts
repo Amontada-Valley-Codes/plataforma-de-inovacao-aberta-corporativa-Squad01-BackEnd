@@ -5,6 +5,10 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { PrismaService } from '../prisma/prisma.service';
 import { JwtStrategy } from './jwt.strategy'; 
+import { ComumGuard } from './comum-auth.guard';
+import { AvaliadorGuard } from './avaliador-auth.guard';
+import { GestorGuard } from './gestor-auth.guard';
+import { RolesOrGuard } from './rolesOrGuard.guard';
 
 @Module({
   imports: [
@@ -14,8 +18,8 @@ import { JwtStrategy } from './jwt.strategy';
       signOptions: { expiresIn: '1d' }, // expiração do token
     }),
   ],
-  providers: [AuthService, PrismaService, JwtStrategy],
+  providers: [AuthService, PrismaService, JwtStrategy, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
   controllers: [AuthController],
-  exports: [AuthService],
+  exports: [AuthService, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
 })
 export class AuthModule {}
