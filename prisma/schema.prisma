@@ -46,15 +46,16 @@ model Challenges {
   endDate DateTime 
   area String
   description String
-  type Type
-  companyId String
-  company Companies @relation(fields: [companyId], references: [id])
+  type TypePublication
+  companyId String?
+  company Companies? @relation(fields: [companyId], references: [id])
   status Status
   ideas Idea[]
   connections Connections[]
+  createdAt DateTime @default(now())
 }
 
-enum Type {
+enum TypePublication {
   PUBLICO
   RESTRITO
 }
