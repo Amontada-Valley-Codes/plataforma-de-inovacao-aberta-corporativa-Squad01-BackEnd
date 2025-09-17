@@ -42,8 +42,10 @@ export class AuthService {
         email: dto.email,
         password: hash,
         role: dto.role,
-        companyId: currentUser.companyId // Admin pode criar usuários sem corporação
-         // gestor/usuário pertencem à mesma corporação
+        companyId: (currentUser.role === Role.ADMIN || currentUser.role === Role.GESTOR) 
+        ? dto.companyId 
+        : currentUser.companyId,
+        avatar: dto.avatar ?? null, // se vier null ou undefined, salva null
       },
     });
   }

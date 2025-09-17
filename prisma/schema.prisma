@@ -19,6 +19,7 @@ model User {
   ideas Idea[]
   Comments Comments[]
   evaluation Evaluations[]
+  createdAt   DateTime @default(now())
 }
 
 enum Role {
@@ -35,6 +36,7 @@ model Companies {
   challenges Challenges[]
   ideas Idea[]
   connections Connections[]
+  createdAt   DateTime @default(now())
 }
 
 model Challenges {
@@ -44,15 +46,16 @@ model Challenges {
   endDate DateTime 
   area String
   description String
-  type Type
-  companyId String
-  company Companies @relation(fields: [companyId], references: [id])
+  type TypePublication
+  companyId String?
+  company Companies? @relation(fields: [companyId], references: [id])
   status Status
   ideas Idea[]
   connections Connections[]
+  createdAt DateTime @default(now())
 }
 
-enum Type {
+enum TypePublication {
   PUBLICO
   RESTRITO
 }
@@ -105,6 +108,7 @@ model Comments {
   idea Idea @relation(fields: [ideaId], references: [id])
   evaluationsId String
   evaluations Evaluations @relation(fields: [evaluationsId], references: [id])
+  createdAt   DateTime @default(now())
 }
 
 model Evaluations {
@@ -116,6 +120,7 @@ model Evaluations {
   idea Idea @relation(fields: [ideaId], references: [id])
   evaluatorId String
   evaluator User @relation(fields: [evaluatorId], references: [id])
+  createdAt   DateTime @default(now())
 }
 
 model ModelCriteria {
@@ -124,6 +129,7 @@ model ModelCriteria {
   value Boolean
   evaluationsId String
   evaluations Evaluations @relation(fields: [evaluationsId], references: [id])
+  createdAt   DateTime @default(now())
 }
 
 model Startup {
@@ -139,6 +145,7 @@ model Startup {
   pitch String
   links String
   connections Connections[]
+  createdAt   DateTime @default(now())
 }
 
 enum StageStartup {
@@ -158,6 +165,7 @@ model Connections {
   startup Startup @relation(fields: [startupId], references: [id])
   companyId String
   company Companies @relation(fields: [companyId], references: [id])
+  createdAt   DateTime @default(now())
 }
 
 enum StatusConnectios {
@@ -172,4 +180,5 @@ model History {
   action String
   connectionsId String 
   connections Connections @relation(fields: [connectionsId], references: [id])
+  createdAt   DateTime @default(now())
 }

@@ -15,6 +15,10 @@ export class CreateUserDto {
   @ApiProperty({example: "123456"})
   password: string;
 
+  @IsOptional()
+  @ApiProperty({ example: 'companyId123', required: false })
+  companyId?: string;
+
   @IsEnum(Role)
   @ApiProperty({ example: 'COMUM', enum: Role })
   role: Role; // USUARIO, AVALIADOR, GESTOR
