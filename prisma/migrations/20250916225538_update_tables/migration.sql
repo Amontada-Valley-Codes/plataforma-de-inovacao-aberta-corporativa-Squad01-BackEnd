@@ -2,7 +2,7 @@
 CREATE TYPE "public"."Role" AS ENUM ('ADMIN', 'COMUM', 'AVALIADOR', 'GESTOR');
 
 -- CreateEnum
-CREATE TYPE "public"."Type" AS ENUM ('PUBLICO', 'RESTRITO');
+CREATE TYPE "public"."TypePublication" AS ENUM ('PUBLICO', 'RESTRITO');
 
 -- CreateEnum
 CREATE TYPE "public"."Status" AS ENUM ('ATIVO', 'INATIVO', 'PENDENTE');
@@ -50,9 +50,10 @@ CREATE TABLE "public"."Challenges" (
     "endDate" TIMESTAMP(3) NOT NULL,
     "area" TEXT NOT NULL,
     "description" TEXT NOT NULL,
-    "type" "public"."Type" NOT NULL,
-    "companyId" TEXT NOT NULL,
+    "type" "public"."TypePublication" NOT NULL,
+    "companyId" TEXT,
     "status" "public"."Status" NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "Challenges_pkey" PRIMARY KEY ("id")
 );
@@ -159,7 +160,7 @@ CREATE UNIQUE INDEX "Companies_name_key" ON "public"."Companies"("name");
 ALTER TABLE "public"."User" ADD CONSTRAINT "User_companyId_fkey" FOREIGN KEY ("companyId") REFERENCES "public"."Companies"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "public"."Challenges" ADD CONSTRAINT "Challenges_companyId_fkey" FOREIGN KEY ("companyId") REFERENCES "public"."Companies"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "public"."Challenges" ADD CONSTRAINT "Challenges_companyId_fkey" FOREIGN KEY ("companyId") REFERENCES "public"."Companies"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "public"."Idea" ADD CONSTRAINT "Idea_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "public"."User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
