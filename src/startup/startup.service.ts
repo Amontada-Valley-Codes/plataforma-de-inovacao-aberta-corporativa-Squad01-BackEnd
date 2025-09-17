@@ -7,7 +7,7 @@ import { UpdateStartupDTO } from './dto/update-startup.dto';
 
 @Injectable()
 export class StartupService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   //criar
   async create(data: createStartupDTO) {
@@ -17,32 +17,42 @@ export class StartupService {
   // Listar todos
   async findAll() {
     return this.prisma.startup.findMany();
-    
+
   }
 
   // Buscar por ID
-  async findOne(id:string) {
+  async findOne(id: string) {
     const startup = await this.prisma.startup.findUnique({ where: { id } });
 
     if (!startup) {
       throw new NotFoundException(`Startup com id ${id} não encontrada`);
     }
+
     return startup;
   }
 
   // Atualizar
   async update(id: string, data: UpdateStartupDTO) {
+    const startup = await this.prisma.startup.findUnique({ where: { id } });
+
+    if (!startup) {
+      throw new NotFoundException(`Startup com id ${id} não encontrada`);
+    }
+
     return this.prisma.startup.update({
-      where: {id},
+      where: { id },
       data,
     });
   }
 
   // Deletar
   async remove(id: string) {
-    return this.prisma.startup.delete({
-      where: {id}
-      
-    });
+    try {
+      return this.prisma.startup.delete({
+        where: { id }
+      });
+    } catch {
+      throw new NotFoundException(`Startup com id ${id} não encontrada`);
+    }
   }
 }
