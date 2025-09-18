@@ -3,8 +3,8 @@ import { CreateChallengeDTO } from "./dto/create-challenge.dto";
 import { ChallengeService } from "./challenge.service";
 import { UpdateChallengeDTO } from "./dto/uptade-challenge.dto";
 import { ApiBearerAuth, ApiOperation, ApiResponse } from "@nestjs/swagger";
-import { JwtAuthGuard } from "src/auth/jwt-auth.guard";
-import { RolesOrGuard } from "src/auth/rolesOrGuard.guard";
+import { JwtAuthGuard } from "../auth/jwt-auth.guard";
+import { RolesOrGuard } from "../auth/rolesOrGuard.guard";
 
 @UseGuards(JwtAuthGuard, RolesOrGuard)
 @ApiBearerAuth()
