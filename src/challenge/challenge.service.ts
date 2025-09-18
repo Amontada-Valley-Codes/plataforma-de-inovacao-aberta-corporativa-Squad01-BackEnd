@@ -1,10 +1,8 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "../prisma/prisma.service";
 import { CreateChallengeDTO } from "./dto/create-challenge.dto";
 import { UpdateChallengeDTO } from "./dto/uptade-challenge.dto";
 import { Status, TypePublication } from "@prisma/client";
-import { connect } from "http2";
-import { error } from "console";
 
 @Injectable()
 export class ChallengeService {
