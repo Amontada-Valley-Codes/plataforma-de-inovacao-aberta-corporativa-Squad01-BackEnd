@@ -15,7 +15,7 @@ model User {
   role Role
   companyId String?
   company Companies? @relation(fields: [companyId], references: [id])
-  avatar String?
+  avatar Json[]
   ideas Idea[]
   Comments Comments[]
   evaluation Evaluations[]
