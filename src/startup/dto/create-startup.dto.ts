@@ -73,10 +73,4 @@ export class createStartupDTO {
     })
     @IsString()
     links: string
-
-    @ApiProperty({
-        description: 'Data de criação da Startup',
-        example: '2024-01-01T00:00:00.000Z'
-    })
-    createdAt: Date
 }
