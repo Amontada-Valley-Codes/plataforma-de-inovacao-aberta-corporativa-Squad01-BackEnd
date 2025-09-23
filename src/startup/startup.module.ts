@@ -10,7 +10,13 @@ import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
 @Module({
   imports: [PrismaModule],
   controllers: [StartupController],
-  providers: [StartupService, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
-  exports: [ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
+  providers: [
+    StartupService,
+    ComumGuard,
+    AvaliadorGuard,
+    GestorGuard,
+    RolesOrGuard
+  ],
+  exports: [ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard]
 })
 export class StartupModule {}
