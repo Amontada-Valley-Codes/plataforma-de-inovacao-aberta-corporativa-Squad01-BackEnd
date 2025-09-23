@@ -9,6 +9,7 @@ import { ComumGuard } from './comum-auth.guard';
 import { AvaliadorGuard } from './avaliador-auth.guard';
 import { GestorGuard } from './gestor-auth.guard';
 import { RolesOrGuard } from './rolesOrGuard.guard';
+import { CloudinaryService } from './cloudinary.service';
 
 @Module({
   imports: [
@@ -18,7 +19,7 @@ import { RolesOrGuard } from './rolesOrGuard.guard';
       signOptions: { expiresIn: '1d' }, // expiração do token
     }),
   ],
-  providers: [AuthService, PrismaService, JwtStrategy, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
+  providers: [AuthService, CloudinaryService, PrismaService, JwtStrategy, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
   controllers: [AuthController],
   exports: [AuthService, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
 })

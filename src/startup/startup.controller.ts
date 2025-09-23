@@ -3,9 +3,9 @@ import { StartupService } from './startup.service';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { createStartupDTO } from './dto/create-startup.dto';
 import { UpdateStartupDTO } from './dto/update-startup.dto';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
-import { GestorGuard } from 'src/auth/gestor-auth.guard';
-import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { GestorGuard } from '../auth/gestor-auth.guard';
+import { RolesOrGuard } from '../auth/rolesOrGuard.guard';
 
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()

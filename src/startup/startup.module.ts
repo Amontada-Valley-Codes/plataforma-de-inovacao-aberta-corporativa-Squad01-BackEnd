@@ -17,5 +17,6 @@ import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
     GestorGuard,
     RolesOrGuard
   ],
+  exports: [ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard]
 })
 export class StartupModule {}
