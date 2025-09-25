@@ -19,29 +19,28 @@ export class AuthController {
 //------------------------------------------------------------------------------------------------------------------------------------//
   
   @Post('register')
-  @ApiOperation({ summary: 'Registrar novo usuário (Admin ou Gestor)' })
-  @UseInterceptors(FileFieldsInterceptor([{ name: 'avatar', maxCount: 1 }]))
+  @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 3 }]))
   @ApiConsumes('multipart/form-data')
-  @ApiBody({ 
-    description: 'Dados para registrar um novo usuário. Pelo menos uma imagem deve ser enviada no campo "images".',
-    schema: {
-      type: 'object',
-      required: ['name', 'email', 'password', 'role', 'images'],
-      properties: {
-        name: { type: 'string', example: 'Pedro Silva' },
-        email: { type: "string", example: "pedro@gmail.com"},
-        password: { type: "string", example: "123456"},
-        companyId: { type: 'string', example: 'companyId123', nullable: true },
-        role: { type: 'string', example: 'COMUM', enum: ['COMUM', 'AVALIADOR', 'GESTOR'] },
-        avatar: {
-          type: 'array',
-          items: {
+  @ApiOperation({ summary: 'Registrar novo Gestor' })
+  @ApiBody({
+    description: 'Dados para criar um novo usuário Gestor', schema: {
+    type: "object",
+    required: ["name", "email", "password", "role", "companyId", "avatar"],
+    properties: {
+      name: {type: "string", example:"Pedro Silva"},
+      email: {type: "string",example:"pedro@gmail.com"},
+      password: {type: "string", example: "SenhaSegura123"},
+      role: {type: "string", enum: ["GESTOR"]},
+      companyId: {type: "string", example: "clb123"},
+      avatar: {
+        type: 'array',
+        items: {
             type: 'string',
-            format: 'binary'
-          },
+            format: 'binary',
         },
-      }
+    },
     }
+  }
   })
   @ApiResponse({ status: 201, description: 'Usuário criado com sucesso.' })
   async register(@Body() dto: CreateUserDto, @Req() req, @UploadedFiles() files: {images?: MulterFile.File[]}){

@@ -10,6 +10,7 @@ import { AvaliadorGuard } from './avaliador-auth.guard';
 import { GestorGuard } from './gestor-auth.guard';
 import { RolesOrGuard } from './rolesOrGuard.guard';
 import { CloudinaryService } from './cloudinary.service';
+import "dotenv/config";
 
 @Module({
   imports: [
@@ -21,6 +22,6 @@ import { CloudinaryService } from './cloudinary.service';
   ],
   providers: [AuthService, CloudinaryService, PrismaService, JwtStrategy, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
   controllers: [AuthController],
-  exports: [AuthService, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
+  exports: [AuthService,],
 })
 export class AuthModule {}

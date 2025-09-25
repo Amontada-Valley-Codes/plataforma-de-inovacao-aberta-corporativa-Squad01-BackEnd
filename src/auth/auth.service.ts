@@ -52,7 +52,7 @@ export class AuthService {
   async login(data: LoginDto) {
     const user = await this.validateUser(data.email, data.password);
     if (!user) {
-      throw new ForbiddenException('Invalid credentials');
+      throw new ForbiddenException('Credenciais inválidas');
     }
 
     const payload = {
