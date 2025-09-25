@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { $Enums, Prisma } from '@prisma/client';
 import { AnyFilesInterceptor } from '@nestjs/platform-express';
@@ -25,7 +25,7 @@ export class StartupService {
     const startup = await this.prisma.startup.findUnique({ where: { id } });
 
     if (!startup) {
-      throw new NotFoundException(`Startup com id ${id} não encontrada`);
+      throw new ConflictException('Startup não encontrada');
     }
 
     return startup;
@@ -36,7 +36,7 @@ export class StartupService {
     const startup = await this.prisma.startup.findUnique({ where: { id } });
 
     if (!startup) {
-      throw new NotFoundException(`Startup com id ${id} não encontrada`);
+      throw new ConflictException('Startup não encontrada');
     }
 
     return this.prisma.startup.update({
@@ -52,7 +52,7 @@ export class StartupService {
         where: { id }
       });
     } catch {
-      throw new NotFoundException(`Startup com id ${id} não encontrada`);
+      throw new ConflictException('Startup não encontrada');
     }
   }
 }

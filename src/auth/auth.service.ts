@@ -44,8 +44,7 @@ export class AuthService {
         role: dto.role,
         companyId: (currentUser.role === Role.ADMIN || currentUser.role === Role.GESTOR) 
         ? dto.companyId 
-        : currentUser.companyId,
-        avatar: dto.avatar ?? null, // se vier null ou undefined, salva null
+        : currentUser.companyId, // se vier null ou undefined, salva null
       },
     });
   }
