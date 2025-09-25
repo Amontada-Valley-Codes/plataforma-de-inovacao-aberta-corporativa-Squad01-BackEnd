@@ -9,6 +9,7 @@ import { ComumGuard } from './comum-auth.guard';
 import { AvaliadorGuard } from './avaliador-auth.guard';
 import { GestorGuard } from './gestor-auth.guard';
 import { RolesOrGuard } from './rolesOrGuard.guard';
+import "dotenv/config";
 
 @Module({
   imports: [
@@ -20,6 +21,6 @@ import { RolesOrGuard } from './rolesOrGuard.guard';
   ],
   providers: [AuthService, PrismaService, JwtStrategy, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
   controllers: [AuthController],
-  exports: [AuthService, ComumGuard, AvaliadorGuard, GestorGuard, RolesOrGuard],
+  exports: [AuthService,],
 })
 export class AuthModule {}

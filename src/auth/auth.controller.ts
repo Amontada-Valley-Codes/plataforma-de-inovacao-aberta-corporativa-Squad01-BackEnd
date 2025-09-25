@@ -1,9 +1,10 @@
-import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Post, Req, UseGuards, UseInterceptors } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { CreateUserDto } from './dto/createUserDTO';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { LoginDto } from './dto/login.dto';
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
 
 @Controller('auth')
 export class AuthController {
@@ -13,8 +14,29 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @Post('register')
-  @ApiOperation({ summary: 'Registrar novo usuário (Admin ou Gestor)' })
-  @ApiBody({ type: CreateUserDto })
+  @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 3 }]))
+  @ApiConsumes('multipart/form-data')
+  @ApiOperation({ summary: 'Registrar novo Gestor' })
+  @ApiBody({
+    description: 'Dados para criar um novo usuário Gestor', schema: {
+    type: "object",
+    required: ["name", "email", "password", "role", "companyId", "avatar"],
+    properties: {
+      name: {type: "string", example:"Pedro Silva"},
+      email: {type: "string",example:"pedro@gmail.com"},
+      password: {type: "string", example: "SenhaSegura123"},
+      role: {type: "string", enum: ["GESTOR"]},
+      companyId: {type: "string", example: "clb123"},
+      avatar: {
+        type: 'array',
+        items: {
+            type: 'string',
+            format: 'binary',
+        },
+    },
+    }
+  }
+  })
   @ApiResponse({ status: 201, description: 'Usuário criado com sucesso.' })
   async register(@Body() dto: CreateUserDto, @Req() req) {
     const user = req.user; 
