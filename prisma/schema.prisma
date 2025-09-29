@@ -8,7 +8,6 @@ datasource db {
 }
 
 model User {
-
   id         String        @id @default(uuid())
   name       String
   email      String        @unique
@@ -139,7 +138,7 @@ model ModelCriteria {
 model Startup {
   id          String        @id @default(uuid())
   name        String
-  cnpj        String
+  cnpj        String        @unique
   segment     String
   problem     String
   technology  String
@@ -180,23 +179,23 @@ enum StatusConnectios {
 }
 
 model History {
-  id String @id @default(uuid())
-  date DateTime 
-  action String
-  connectionsId String 
-  connections Connections @relation(fields: [connectionsId], references: [id])
-  createdAt   DateTime @default(now())
+  id            String      @id @default(uuid())
+  date          DateTime
+  action        String
+  connectionsId String
+  connections   Connections @relation(fields: [connectionsId], references: [id])
+  createdAt     DateTime    @default(now())
 }
 
 model Invitation {
-  id             String   @id @default(cuid())
-  email          String
-  role           Role
-  companyId      String
-  tokenHash      String   // hash seguro do token enviado por email
-  status         StatusInvit   @default(PENDENTE) // pending, completed, cancelled
-  expiresAt      DateTime
-  createdAt      DateTime @default(now())
+  id        String      @id @default(cuid())
+  email     String
+  role      Role
+  companyId String
+  tokenHash String // hash seguro do token enviado por email
+  status    StatusInvit @default(PENDENTE) // pending, completed, cancelled
+  expiresAt DateTime
+  createdAt DateTime    @default(now())
 
   @@index([tokenHash])
   @@index([email])
@@ -210,16 +209,16 @@ enum StatusInvit {
 }
 
 model Poc {
-  id           String     @id @unique @default(uuid())
+  id           String      @id @unique @default(uuid())
   title        String
   targets      String
   deadlines    String
   indicators   String
   userId       String
-  user         User       @relation(fields: [userId], references: [id])
+  user         User        @relation(fields: [userId], references: [id])
   challengesId String?
   challenges   Challenges? @relation(fields: [challengesId], references: [id])
   startupId    String?
   startup      Startup?    @relation(fields: [startupId], references: [id])
-  createdAt    DateTime   @default(now())
+  createdAt    DateTime    @default(now())
 }

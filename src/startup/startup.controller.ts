@@ -13,7 +13,6 @@ import { RolesOrGuard } from '../auth/rolesOrGuard.guard';
 export class StartupController {
   constructor(private readonly startupService: StartupService) { }
 
-  @UseGuards(GestorGuard)
   @Post()
   @ApiOperation({ summary: 'Criar uma startup' })
   @ApiResponse({ status: 200, description: 'Startup criada com sucesso' })
@@ -22,7 +21,6 @@ export class StartupController {
     return this.startupService.create(data);
   }
 
-  @UseGuards(RolesOrGuard)
   @Get()
   @ApiOperation({ summary: 'Listar todas startup' })
   @ApiResponse({ status: 200, description: 'Lista de startup retornada com sucesso' })
@@ -32,7 +30,6 @@ export class StartupController {
     return this.startupService.findAll();
   }
 
-  @UseGuards(RolesOrGuard)
   @Get(':id')
   @ApiOperation({ summary: 'Listar startup por ID' })
   @ApiResponse({ status: 200, description: 'Startup encontrada com sucesso' })
@@ -42,7 +39,6 @@ export class StartupController {
     return this.startupService.findOne(id);
   }
 
-  @UseGuards(GestorGuard)
   @Put(':id')
   @ApiOperation({ summary: 'Atualiza uma startup por ID' })
   @ApiResponse({ status: 200, description: 'Startup atualizada com sucesso' })
@@ -56,7 +52,6 @@ export class StartupController {
     return this.startupService.update(id, data);
   }
 
-  @UseGuards(GestorGuard)
   @Delete(':id')
   @ApiOperation({ summary: 'Deletar uma startup por ID' })
   @ApiResponse({ status: 200, description: 'Startup deletada com sucesso' })
