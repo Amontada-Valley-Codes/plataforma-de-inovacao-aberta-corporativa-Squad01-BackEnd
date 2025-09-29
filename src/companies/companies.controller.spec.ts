@@ -32,6 +32,7 @@ describe('CompaniesController', () => {
     it("deve criar uma empresa", async () => {
         const dto = {
             name: "Empresa Teste",
+            cnpj: "12.345.678/0001-90"
         } as any
 
         const company = { id: '1', ...dto }
@@ -42,7 +43,7 @@ describe('CompaniesController', () => {
     })
     
     it("deve retornar todas as empresas", async () => {
-        const companies = [{ id: '1', name: "Empresa Teste", createdAt: new Date()}]
+        const companies = [{ id: '1', name: "Empresa Teste", cnpj: "12.345.678/0001-90" , createdAt: new Date()}]
         companiesService.getAllCompanies.mockResolvedValue(companies)
         const result = await controller.getAllCompanies()
         expect(result).toEqual(companies)
@@ -50,7 +51,7 @@ describe('CompaniesController', () => {
     })
 
     it("deve retornar uma empresa pelo id", async () => {
-        const company = { id: '1', name: "Empresa Teste", createdAt: new Date() }
+        const company = { id: '1', name: "Empresa Teste", cnpj: "12.345.678/0001-90" , createdAt: new Date() }
         companiesService.getCompanyById.mockResolvedValue(company)
         const result = await controller.getCompanyById('1')
         expect(result).toEqual(company)
@@ -59,7 +60,7 @@ describe('CompaniesController', () => {
 
     it("deve retornar empresas paginadas", async () => {
         const paginatedResult = {
-            data: [{ id: '1', name: "Empresa Teste", createdAt: new Date() }],
+            data: [{ id: '1', name: "Empresa Teste", cnpj: "12.345.678/0001-90" ,createdAt: new Date() }],
             total: 1,
             page: 1,
             lastPage: 1
@@ -73,6 +74,7 @@ describe('CompaniesController', () => {
     it("deve atualizar uma empresa", async () => {
         const dto = {
             name: "Empresa Atualizada",
+            cnpj: "12.345.678/0001-90"
         } as any
 
         const company = { id: '1', ...dto }
@@ -83,7 +85,7 @@ describe('CompaniesController', () => {
     })
 
     it("deve deletar uma empresa", async () => {
-        const dto = { id: '1', name: "Empresa Teste", createdAt: new Date()} as any
+        const dto = { id: '1', name: "Empresa Teste", cnpj: "12.345.678/0001-90" , createdAt: new Date()} as any
         companiesService.deleteCompany.mockResolvedValue(dto)
         const result = await controller.deleteCompany('1')
         expect(result).toEqual(dto)

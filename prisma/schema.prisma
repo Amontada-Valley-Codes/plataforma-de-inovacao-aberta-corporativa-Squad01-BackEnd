@@ -34,6 +34,7 @@ enum Role {
 model Companies {
   id          String        @id @default(uuid())
   name        String        @unique
+  cnpj        String        @unique
   users       User[]
   challenges  Challenges[]
   ideas       Idea[]
