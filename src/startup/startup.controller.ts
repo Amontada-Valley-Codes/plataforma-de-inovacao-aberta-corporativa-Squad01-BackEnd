@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, Param, Delete, Put, UseGuards } from '@nestjs/common';
 import { StartupService } from './startup.service';
-import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { createStartupDTO } from './dto/create-startup.dto';
 import { UpdateStartupDTO } from './dto/update-startup.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -15,6 +15,7 @@ export class StartupController {
 
   @Post()
   @ApiOperation({ summary: 'Criar uma startup' })
+  @ApiConsumes('application/json')
   @ApiResponse({ status: 200, description: 'Startup criada com sucesso' })
   @ApiResponse({ status: 500, description: "Erro interno no servidor" })
   create(@Body() data: createStartupDTO) {
@@ -41,6 +42,7 @@ export class StartupController {
 
   @Put(':id')
   @ApiOperation({ summary: 'Atualiza uma startup por ID' })
+  @ApiConsumes('application/json')
   @ApiResponse({ status: 200, description: 'Startup atualizada com sucesso' })
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
   @ApiResponse({ status: 404, description: 'Startup não encontrada' })

@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, Param, Post, Put, Query, UseGuards } fro
 import { CreateChallengeDTO } from "./dto/create-challenge.dto";
 import { ChallengeService } from "./challenge.service";
 import { UpdateChallengeDTO } from "./dto/uptade-challenge.dto";
-import { ApiBearerAuth, ApiOperation, ApiResponse } from "@nestjs/swagger";
+import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { RolesOrGuard } from "../auth/rolesOrGuard.guard";
 
@@ -14,6 +14,7 @@ export class ChallengeController {
 
     @Post()
     @ApiOperation({ summary: 'Criar um novo desafio '})
+    @ApiConsumes('application/json')
     @ApiResponse({status: 200, description: 'Desafio criado com sucesso'})
     @ApiResponse({status: 404, description: 'Desafio não encontrado'})
     @ApiResponse({status: 500, description: 'Erro interno no servidor'})
@@ -62,6 +63,7 @@ export class ChallengeController {
 
     @Put(':id')
     @ApiOperation({ summary: 'Atualizar um desafio por ID '})
+    @ApiConsumes('application/json')
     @ApiResponse({status: 200, description: 'Desafio atualizado com sucesso'})
     @ApiResponse({status: 400, description: 'Dados inválidos'})
     @ApiResponse({status: 404, description: 'Desafio não encontrado'})

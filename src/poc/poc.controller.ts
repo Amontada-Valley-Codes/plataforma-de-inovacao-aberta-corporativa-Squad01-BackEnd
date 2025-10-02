@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards } from "@nes
 import { POCService } from "./poc.service";
 import { CreatePOCdto } from "./dto/create-poc.dto";
 import { UpdatePocDTO } from "./dto/update-poc.dto";
-import { ApiBearerAuth, ApiOperation, ApiResponse } from "@nestjs/swagger";
+import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { GestorGuard } from "../auth/gestor-auth.guard";
 
@@ -14,6 +14,7 @@ export class POCController {
 
     @Post()
     @ApiOperation({ summary: 'Criar uma POC' })
+    @ApiConsumes('application/json')
     @ApiResponse({ status: 200, description: 'POC criada com sucesso' })
     @ApiResponse({ status: 500, description: "Erro interno no servidor" })
     create(@Body() data: CreatePOCdto) {
@@ -40,6 +41,7 @@ export class POCController {
 
     @Put(':id')
     @ApiOperation({ summary: 'Atualizar uma POC por ID' })
+    @ApiConsumes('application/json')
     @ApiResponse({ status: 200, description: 'POC atualizada com sucesso' })
     @ApiResponse({ status: 404, description: 'POC não encontrada' })
     @ApiResponse({ status: 500, description: 'Erro interno no servidor' })

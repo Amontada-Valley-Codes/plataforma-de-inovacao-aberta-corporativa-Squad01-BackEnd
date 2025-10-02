@@ -19,7 +19,7 @@ export class AuthController {
 //------------------------------------------------------------------------------------------------------------------------------------//
   
   @Post('register')
-  @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 3 }]))
+  @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 1 }]))
   @ApiConsumes('multipart/form-data')
   @ApiOperation({ summary: 'Registrar novo Gestor' })
   @ApiBody({
@@ -43,15 +43,18 @@ export class AuthController {
   }
   })
   @ApiResponse({ status: 201, description: 'Usuário criado com sucesso.' })
-  async register(@Body() dto: CreateUserDto, @Req() req, @UploadedFiles() files: {images?: MulterFile.File[]}){
-    if (!files.images || files.images.length === 0) {
-      throw new BadRequestException('Pelo menos uma imagem deve ser enviada.');
-    }
+  @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autorizado.' })
+  @ApiResponse({ status: 500, description: 'Erro interno do servidor.' })
+  async register(@Body() dto: CreateUserDto, @Req() req, @UploadedFiles() files: { images?: MulterFile.File[] }) {
     const user = req.user;
-     const imgUrls = await Promise.all(
-      files.images.map(file => this.cloudinary.uploadImage(file.buffer))
-    );
-
+    const imgUrls = files.images
+      ? await Promise.all(
+        files.images.map(file => 
+          this.cloudinary.uploadImage(file.buffer)
+        ),
+      ) : []
+    
     const dtoWithImages = {
       ...dto,
       avatar: imgUrls
@@ -62,8 +65,11 @@ export class AuthController {
 //------------------------------------------------------------------------------------------------------------------------------------//
   
   @ApiOperation({ summary: 'Login do usuário' })
+  @ApiConsumes('application/json')
   @ApiBody({ type: LoginDto })
   @ApiResponse({ status: 200, description: 'Login bem-sucedido, retorna o token JWT.' })
+  @ApiResponse({ status: 401, description: 'Credenciais inválidas.' })
+  @ApiResponse({ status: 500, description: 'Erro interno do servidor.' }) 
   @Post('login')
   async login(@Body() dto: LoginDto): Promise<{ access_token: string }> {
     return this.authService.login(dto);

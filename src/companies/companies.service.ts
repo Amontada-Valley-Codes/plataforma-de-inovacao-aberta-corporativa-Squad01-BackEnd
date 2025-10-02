@@ -8,13 +8,13 @@ export class CompaniesService {
     constructor(private prisma: PrismaService) { }
 
     async createCompany(data: Prisma.CompaniesCreateInput) {
-        return this.prisma.companies.create({
+        return await this.prisma.companies.create({
             data
         });
     }
 
     async getAllCompanies() {
-        return this.prisma.companies.findMany();
+        return await this.prisma.companies.findMany();
     }
 
     async getCompanyById(id: string) {
@@ -54,14 +54,14 @@ export class CompaniesService {
         }
 
 
-        return this.prisma.companies.update({
+        return await this.prisma.companies.update({
             where: { id },
             data
         });
     }
 
     async deleteCompany(id: string) {
-        return this.prisma.companies.delete({
+        return await this.prisma.companies.delete({
             where: { id }
         });
     }

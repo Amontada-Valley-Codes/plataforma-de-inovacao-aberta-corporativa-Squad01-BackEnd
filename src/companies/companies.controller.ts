@@ -3,7 +3,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateCompanyDTO } from './dto/createCompanyDto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AdminGuard } from '../auth/admin.guard';
-import { ApiBearerAuth, ApiOperation, ApiQuery, ApiResponse } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiQuery, ApiResponse } from '@nestjs/swagger';
 import { PaginatedDto } from './dto/paginatedCompanyDto';
 import { CompaniesService } from './companies.service';
 
@@ -16,6 +16,7 @@ export class CompaniesController {
 
     @Post()
     @ApiOperation({ summary: 'Criar uma nova empresa.' })
+    @ApiConsumes('application/json')
     @ApiResponse({ status: 201, description: 'Empresa criada com sucesso.' })
     @ApiResponse({ status: 403, description: 'Acesso negado.' })
     @ApiResponse({ status: 400, description: 'Dados inválidos.' })
@@ -60,6 +61,7 @@ export class CompaniesController {
 
     @Put(':id')
     @ApiOperation({ summary: 'Atualizar empresa por ID.' })
+    @ApiConsumes('application/json')
     @ApiResponse({ status: 200, description: 'Empresa atualizada com sucesso.' })
     @ApiResponse({ status: 403, description: 'Acesso negado.' })
     @ApiResponse({ status: 404, description: 'Empresa não encontrada.' })

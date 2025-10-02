@@ -23,7 +23,7 @@ import { CompleteInvitationsDto } from './completeInvitationsDto';
     // Endpoint para enviar convite
     @Post()
     @ApiOperation({ summary: 'Enviar convite para novo usuário' })
-    @ApiConsumes('multipart/form-data')
+    @ApiConsumes('application/json')
     @ApiBody({ 
       type: SendInvitationDto ,
       description: 'Dados para enviar convite (apenas GESTOR pode enviar convites)',
@@ -58,7 +58,7 @@ import { CompleteInvitationsDto } from './completeInvitationsDto';
   
     // Endpoint para completar convite e criar usuário
     @ApiOperation({ summary: 'Completar convite e criar usuário' })
-    @ApiConsumes('multipart/form-data')
+    @ApiConsumes('application/json')
     @ApiBody({ 
       type: CompleteInvitationsDto, 
       description: 'Dados para completar o convite e criar o usuário',
