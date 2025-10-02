@@ -6,10 +6,11 @@ import { ChallengeModule } from './challenge/challenge.module';
 import { CompaniesModule } from './companies/companies.module';
 import { InvitationsModule } from './invitations/invitations.module';
 import { POCModule } from './poc/poc.module';
+import { ConnectionsModule } from './connections/connections.module';
 import { IdeaModule } from './idea/idea.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, ChallengeModule, CompaniesModule, StartupModule, POCModule, InvitationsModule, IdeaModule],
+  imports: [PrismaModule, AuthModule, ChallengeModule, CompaniesModule, StartupModule, POCModule, InvitationsModule, ConnectionsModule, IdeaModule],
   controllers: [],
   providers: [],
 })

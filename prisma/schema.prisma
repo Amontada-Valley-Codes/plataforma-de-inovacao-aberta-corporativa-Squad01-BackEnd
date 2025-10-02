@@ -162,7 +162,7 @@ enum StageStartup {
 model Connections {
   id          String           @id @default(uuid())
   status      StatusConnectios
-  history     History[]
+  history     Json
   challengeId String
   challenges  Challenges       @relation(fields: [challengeId], references: [id])
   startupId   String
@@ -176,15 +176,6 @@ enum StatusConnectios {
   INTERESSE
   PENDENTE
   NAO_INTERESSE
-}
-
-model History {
-  id            String      @id @default(uuid())
-  date          DateTime
-  action        String
-  connectionsId String
-  connections   Connections @relation(fields: [connectionsId], references: [id])
-  createdAt     DateTime    @default(now())
 }
 
 model Invitation {
