@@ -10,48 +10,48 @@ import { FileFieldsInterceptor } from '@nestjs/platform-express';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService, private cloudinary: CloudinaryService) {}
-  
+  constructor(private readonly authService: AuthService, private cloudinary: CloudinaryService) { }
+
   // rota protegida: precisa estar logado (Admin ou Gestor)
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
 
-//------------------------------------------------------------------------------------------------------------------------------------//
-  
+  //------------------------------------------------------------------------------------------------------------------------------------//
+
   @Post('register')
   @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 3 }]))
   @ApiConsumes('multipart/form-data')
   @ApiOperation({ summary: 'Registrar novo Gestor' })
   @ApiBody({
     description: 'Dados para criar um novo usuário Gestor', schema: {
-    type: "object",
-    required: ["name", "email", "password", "role", "companyId", "avatar"],
-    properties: {
-      name: {type: "string", example:"Pedro Silva"},
-      email: {type: "string",example:"pedro@gmail.com"},
-      password: {type: "string", example: "SenhaSegura123"},
-      role: {type: "string", enum: ["GESTOR"]},
-      companyId: {type: "string", example: "clb123"},
-      avatar: {
-        type: 'array',
-        items: {
+      type: "object",
+      required: ["name", "email", "password", "role", "companyId", "avatar"],
+      properties: {
+        name: { type: "string", example: "Pedro Silva" },
+        email: { type: "string", example: "pedro@gmail.com" },
+        password: { type: "string", example: "SenhaSegura123" },
+        role: { type: "string", enum: ["GESTOR"] },
+        companyId: { type: "string", example: "clb123" },
+        avatar: {
+          type: 'array',
+          items: {
             type: 'string',
             format: 'binary',
+          },
         },
-    },
+      }
     }
-  }
   })
   @ApiResponse({ status: 201, description: 'Usuário criado com sucesso.' })
-  async register(@Body() dto: CreateUserDto, @Req() req, @UploadedFiles() files: {images?: MulterFile.File[]}){
-    if (!files.images || files.images.length === 0) {
-      throw new BadRequestException('Pelo menos uma imagem deve ser enviada.');
-    }
+  async register(@Body() dto: CreateUserDto, @Req() req, @UploadedFiles() files: { images?: MulterFile.File[] }) {
     const user = req.user;
-     const imgUrls = await Promise.all(
-      files.images.map(file => this.cloudinary.uploadImage(file.buffer))
-    );
-
+    const imgUrls = files.images
+      ? await Promise.all(
+        files.images.map(file => 
+          this.cloudinary.uploadImage(file.buffer)
+        ),
+      ) : []
+    
     const dtoWithImages = {
       ...dto,
       avatar: imgUrls
@@ -59,8 +59,8 @@ export class AuthController {
     return this.authService.register(dtoWithImages, user);
   }
 
-//------------------------------------------------------------------------------------------------------------------------------------//
-  
+  //------------------------------------------------------------------------------------------------------------------------------------//
+
   @ApiOperation({ summary: 'Login do usuário' })
   @ApiBody({ type: LoginDto })
   @ApiResponse({ status: 200, description: 'Login bem-sucedido, retorna o token JWT.' })
