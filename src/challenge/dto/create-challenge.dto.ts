@@ -10,14 +10,6 @@ export class CreateChallengeDTO {
     })
     @IsString()
     name: string
-    
-    @ApiProperty({
-        description: 'Etapa do Funil',
-        example: 'GERACAO',
-        enum: Stage
-    })
-    @IsEnum(Stage)
-    stage: Stage
 
     @ApiProperty({
         description: 'Data do Início do Projeto',

@@ -44,7 +44,6 @@ model Companies {
 model Challenges {
   id          String          @id @default(uuid())
   name        String
-  stage       Stage
   startDate   DateTime
   endDate     DateTime
   area        String

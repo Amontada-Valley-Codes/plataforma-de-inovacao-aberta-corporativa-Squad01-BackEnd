@@ -14,7 +14,6 @@ export class ChallengeService {
                 data: {
                     name: dto.name,
                     description: dto.description,
-                    stage: dto.stage,
                     area: dto.area,
                     startDate: dto.startDate,
                     endDate: dto.endDate,
