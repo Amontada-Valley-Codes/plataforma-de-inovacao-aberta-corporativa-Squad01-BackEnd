@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger"
-import { Status, TypePublication } from "@prisma/client"
+import { Stage, Status, TypePublication } from "@prisma/client"
 import { IsDate, IsEnum, IsOptional, isString, IsString } from "class-validator"
 import { Type } from "class-transformer"
 
@@ -11,6 +11,14 @@ export class CreateChallengeDTO {
     @IsString()
     name: string
     
+    @ApiProperty({
+        description: 'Etapa do Funil',
+        example: 'GERACAO',
+        enum: Stage
+    })
+    @IsEnum(Stage)
+    stage: Stage
+
     @ApiProperty({
         description: 'Data do Início do Projeto',
         example: '2024-01-15'
