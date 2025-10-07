@@ -17,6 +17,9 @@ export class ChallengeService {
                     area: dto.area,
                     startDate: dto.startDate,
                     endDate: dto.endDate,
+                    images: dto.images,
+                    tags: dto.tags,
+                    categoria: dto.categoria,
                     type: dto.typePublication?.toUpperCase() as TypePublication,
                     status: dto.status?.toUpperCase() as Status,
                     ...(dto.companyId

@@ -55,7 +55,35 @@ model Challenges {
   ideas       Idea[]
   connections Connections[]
   poc         Poc[]
+  images      String
+  tags        Tags
+  categoria   CategoriaChallenges
   createdAt   DateTime        @default(now())
+}
+
+enum Tags {
+  IA
+  SUSTENTABILIDADE
+  FINTECH
+  HEALTHTECH
+  EDTECH
+  IOT
+  BLOCKHAIN
+  AUTOMACAO
+}
+
+enum CategoriaChallenges {
+  AMBIENTAL
+  TECNOLOGIA
+  SUSTENTAVEL
+  FINANCEIRO
+  OPERACIONAL
+  COMERCIAL
+  SAUDE
+  SOCIAL
+  EDUCACIONAL
+  LOGISTICO
+  CULTURAL
 }
 
 enum TypePublication {
