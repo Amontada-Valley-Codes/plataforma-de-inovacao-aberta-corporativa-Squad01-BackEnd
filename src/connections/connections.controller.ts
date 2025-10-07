@@ -2,11 +2,12 @@ import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards } from "@nes
 import { ConnectionsService } from "./connections.service";
 import { CreateConnectionsDTO } from "./dto/create-connections.dto";
 import { UpdateConnectionDTO } from "./dto/update-connections.dto";
-import { ApiOperation, ApiResponse } from "@nestjs/swagger";
+import { ApiBearerAuth, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { RolesOrGuard } from "../auth/rolesOrGuard.guard";
 
 @UseGuards(JwtAuthGuard, RolesOrGuard)
+@ApiBearerAuth()
 @Controller('Connections')
 export class ConnectionsController {
     constructor(private readonly service: ConnectionsService) { }
