@@ -111,7 +111,6 @@ model Idea {
   company     Companies     @relation(fields: [companyId], references: [id])
   challengeId String
   challenge   Challenges    @relation(fields: [challengeId], references: [id])
-  comments    Comments[]
   evaluations Evaluations[]
 }
 
@@ -129,16 +128,19 @@ enum Priority {
   BAIXA
 }
 
+enum CommentableType {
+  IDEA
+  CHALLENGE
+}
 model Comments {
-  id            String      @id @default(uuid())
-  text          String
-  timeStamp     DateTime    @default(now())
-  authorId      String
-  author        User        @relation(fields: [authorId], references: [id])
-  ideaId        String
-  idea          Idea        @relation(fields: [ideaId], references: [id])
-  evaluationsId String
-  evaluations   Evaluations @relation(fields: [evaluationsId], references: [id])
+  id              String           @id @default(cuid())
+  text         String
+  commentableType CommentableType
+  commentableId   String         // ID da entidade referenciada
+  authorId        String
+  author          User             @relation(fields: [authorId], references: [id])
+  evaluationsId String?
+  evaluations   Evaluations? @relation(fields: [evaluationsId], references: [id])
   createdAt     DateTime    @default(now())
 }
 

@@ -8,10 +8,9 @@ import { InvitationsModule } from './invitations/invitations.module';
 import { POCModule } from './poc/poc.module';
 import { ConnectionsModule } from './connections/connections.module';
 import { IdeaModule } from './idea/idea.module';
-import { EvaluationsModule } from './evaluations/evaluations.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, ChallengeModule, CompaniesModule, StartupModule, POCModule, InvitationsModule, ConnectionsModule, IdeaModule, EvaluationsModule],
+  imports: [PrismaModule, AuthModule, ChallengeModule, CompaniesModule, StartupModule, POCModule, InvitationsModule, ConnectionsModule, IdeaModule, CommentsModule, EvaluationsModule],
   controllers: [],
   providers: [],
 })
