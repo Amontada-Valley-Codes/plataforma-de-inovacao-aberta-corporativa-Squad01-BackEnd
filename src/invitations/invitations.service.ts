@@ -11,10 +11,10 @@ import { CompleteInvitationsDto } from './completeInvitationsDto';
 export class InvitationsService {
     constructor(private prisma: PrismaService, private jwt: JwtService, private mailService:  MailService){}
 
-    async sendInvitation(data: SendInvitationDto ) {
+    async sendInvitation(data: SendInvitationDto, companyId: string ) {
 
         const existing = await this.prisma.invitation.findFirst({
-            where: { email: data.email, companyId: data.companyId, status: 'PENDENTE' }
+            where: { email: data.email, companyId: companyId, status: 'PENDENTE' }
           });
           
         if (existing) {
@@ -27,7 +27,7 @@ export class InvitationsService {
 
         const payload = {
             email: data.email,
-            companyId: data.companyId,
+            companyId: companyId,
             role: data.role
         }
 
@@ -36,7 +36,7 @@ export class InvitationsService {
         await this.prisma.invitation.create({
             data: {
                 email: data.email,
-                companyId: data.companyId,
+                companyId: companyId,
                 role: data.role,
                 tokenHash,
                 expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000) // 1 dia

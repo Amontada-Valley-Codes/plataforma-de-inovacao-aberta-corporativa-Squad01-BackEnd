@@ -5,6 +5,7 @@ import {
     Get,
     Query,
     UseGuards,
+    Req,
   } from '@nestjs/common';
   import { InvitationsService } from './invitations.service';
   import { SendInvitationDto } from './dto/sendInvitationsDTO';
@@ -32,8 +33,7 @@ import { CompleteInvitationsDto } from './completeInvitationsDto';
         required: ["email", "role", "companyId"],
         properties: {
           email: {type: "string", example: "bia@gmail.com"},
-          role: {type: "string", enum: ["AVALIADOR", "COMUM"]},
-          companyId: {type: "string", example: "clb123"},
+          role: {type: "string", enum: ["AVALIADOR", "COMUM"]}
         }
       }
     })
@@ -42,8 +42,9 @@ import { CompleteInvitationsDto } from './completeInvitationsDto';
     @ApiResponse({ status: 400, description: 'Bad Request. Dados inválidos ou convite já enviado.' })
     @ApiResponse({ status: 500, description: 'Internal Server Error. Erro ao enviar o convite.' })
     @UseGuards(GestorGuard)
-    async sendInvitation(@Body() data: SendInvitationDto) {
-      return this.invitationsService.sendInvitation(data);
+    async sendInvitation(@Body() data: SendInvitationDto, @Req() req) {
+      const { companyId } = req.user
+      return this.invitationsService.sendInvitation(data, companyId);
     }
   
     // Endpoint para validar convite (frontend pode chamar antes de exibir formulário)
