@@ -1,9 +1,9 @@
 import { Controller, Delete, Get, Param, Put, Req, UseGuards } from '@nestjs/common';
 import { UserService } from './user.service';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
-import { GestorGuard } from 'src/auth/gestor-auth.guard';
-import { AdminGuard } from 'src/auth/admin.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { GestorGuard } from '../auth/gestor-auth.guard';
+import { AdminGuard } from '../auth/admin.guard';
 
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
