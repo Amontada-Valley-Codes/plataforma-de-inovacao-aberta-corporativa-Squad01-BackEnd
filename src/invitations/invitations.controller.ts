@@ -11,9 +11,9 @@ import {
   } from '@nestjs/common';
   import { InvitationsService } from './invitations.service';
   import { SendInvitationDto } from './dto/sendInvitationsDTO';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { GestorGuard } from 'src/auth/gestor-auth.guard';
+import { GestorGuard } from '../auth/gestor-auth.guard';
 import { CompleteInvitationsDto } from './completeInvitationsDto';
 
 
