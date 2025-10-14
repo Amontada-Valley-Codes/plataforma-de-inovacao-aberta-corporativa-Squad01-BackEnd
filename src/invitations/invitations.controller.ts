@@ -6,6 +6,8 @@ import {
     Query,
     UseGuards,
     Req,
+    Delete,
+    Param
   } from '@nestjs/common';
   import { InvitationsService } from './invitations.service';
   import { SendInvitationDto } from './dto/sendInvitationsDTO';
@@ -80,4 +82,17 @@ import { CompleteInvitationsDto } from './completeInvitationsDto';
     async completeInvitation(@Body() data: CompleteInvitationsDto,) {
       return this.invitationsService.completeInvitation(data);
     }
+
+    @Delete(':id')
+    async deleteInvitation(@Param('id') id: string) {
+      return this.invitationsService.deleteInvitation(id);
+    }
+
+    @Get()
+    @ApiOperation({ summary: 'Listar todos os convites' })
+    @ApiResponse({ status: 200, description: 'Lista de convites retornada com sucesso.' })
+    async getAllInvitations() {
+      return this.invitationsService.getAllInvitations();
+    }
+  
   }

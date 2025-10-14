@@ -6,6 +6,10 @@ export class UserService {
 
     constructor(private prisma: PrismaService){}
 
+    async create(data){
+        return await this.prisma.user.create({data})
+    }
+
     async filterByCompany(companyId: string){
         const existing = await this.prisma.companies.findUnique({where: {id: companyId}})
 

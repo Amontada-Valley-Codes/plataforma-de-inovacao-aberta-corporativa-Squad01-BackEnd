@@ -1,15 +1,23 @@
-import { Controller, Delete, Get, Param, Put, Req, UseGuards } from '@nestjs/common';
+import { Controller, Delete, Get, Param, Post, Put, Req, UseGuards, Body } from '@nestjs/common';
 import { UserService } from './user.service';
 import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { GestorGuard } from 'src/auth/gestor-auth.guard';
 import { AdminGuard } from 'src/auth/admin.guard';
+import { CreateUserDto } from 'src/auth/dto/createUserDTO';
 
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
 @Controller('user')
 export class UserController {
     constructor(private userService: UserService){}
+
+    @Post()
+    @ApiOperation({summary: "Rota de criação de usuário"})
+    @ApiResponse({status: 201, description: "Usuário criado com sucesso."})
+    create(@Body() createUserDto: CreateUserDto){
+        return this.userService.create(createUserDto)
+    }
 
     @ApiOperation({summary: "Filtra usuários por empresa"})
     @UseGuards(GestorGuard)
