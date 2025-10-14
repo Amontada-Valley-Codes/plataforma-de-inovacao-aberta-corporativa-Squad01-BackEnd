@@ -38,6 +38,6 @@ const config = new DocumentBuilder()
 const document = SwaggerModule.createDocument(app, config);
 SwaggerModule.setup('api', app, document); // Acessível em http://localhost:3000/api
 
-await app.listen(process.env.API_PORT ?? 3001);
+await app.listen(process.env.API_PORT ?? 3000);
 }
 bootstrap();
