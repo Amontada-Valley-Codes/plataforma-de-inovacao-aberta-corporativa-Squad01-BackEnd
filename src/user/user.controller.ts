@@ -20,7 +20,7 @@ export class UserController {
     }
 
     @ApiOperation({summary: "Filtra usuários por empresa"})
-    @UseGuards(GestorGuard)
+    // @UseGuards(GestorGuard)
     @ApiResponse({status: 200, description: "Lista de usuários filtrada por empresa."})
     @ApiResponse({status: 404, description: "Empresa não encontrada."})
     @ApiResponse({status: 401, description: "Não autorizado."})

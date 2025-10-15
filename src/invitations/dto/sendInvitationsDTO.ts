@@ -10,4 +10,8 @@ export class SendInvitationDto {
   @IsEnum(Role)
   @ApiProperty({ enum: Role, example: Role.COMUM, description: "Papel do usuário na empresa (COMUM ou AVALIADOR)",})
   role: Role;
+
+  @IsString()
+  @ApiProperty({example: "clb123", description: "ID da empresa para a qual o usuário está sendo convidado"})
+  companyId: string;
 }
