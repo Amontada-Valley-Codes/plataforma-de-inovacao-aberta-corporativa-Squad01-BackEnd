@@ -3,8 +3,8 @@ import { IdeaService } from './idea.service';
 import { CreateIdeaDto } from './dto/createIdeaDto';
 import { UpdateIdeaDto } from './dto/updateIdeaDto';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
-import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesOrGuard } from '../auth/rolesOrGuard.guard';
 
 
 @UseGuards(JwtAuthGuard)
