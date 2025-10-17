@@ -7,22 +7,24 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { GestorGuard } from '../auth/gestor-auth.guard';
 import { RolesOrGuard } from '../auth/rolesOrGuard.guard';
 
-@UseGuards(JwtAuthGuard)
-@ApiBearerAuth()
 @Controller('startups')
 export class StartupController {
   constructor(private readonly startupService: StartupService) { }
 
   @Post()
-  @ApiOperation({ summary: 'Criar uma startup' })
+  @ApiOperation({ summary: 'Criar uma startup e usuário admin' })
   @ApiConsumes('application/json')
   @ApiResponse({ status: 200, description: 'Startup criada com sucesso' })
+  @ApiResponse({ status: 400, description: 'Dados inválidos' })
+  @ApiResponse({ status: 409, description: 'CNPJ já cadastrado' })
   @ApiResponse({ status: 500, description: "Erro interno no servidor" })
   create(@Body() data: createStartupDTO) {
     return this.startupService.create(data);
   }
 
   @Get()
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Listar todas startup' })
   @ApiResponse({ status: 200, description: 'Lista de startup retornada com sucesso' })
   @ApiResponse({ status: 404, description: 'Lista de startup não encotrada' })
@@ -32,6 +34,8 @@ export class StartupController {
   }
 
   @Get(':id')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Listar startup por ID' })
   @ApiResponse({ status: 200, description: 'Startup encontrada com sucesso' })
   @ApiResponse({ status: 404, description: 'Startup não encontrada' })
@@ -41,6 +45,8 @@ export class StartupController {
   }
 
   @Get(':tecnology')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Listar startup por tecnologia' })
   @ApiResponse({ status: 200, description: 'Startup encontrada com sucesso' })
   @ApiResponse({ status: 404, description: 'Startup não encontrada' })
@@ -50,6 +56,8 @@ export class StartupController {
   }
 
   @Get(':segment')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Listar startup por setor' })
   @ApiResponse({ status: 200, description: 'Startup encontrada com sucesso' })
   @ApiResponse({ status: 404, description: 'Startup não encontrada' })
@@ -59,6 +67,8 @@ export class StartupController {
   }
 
   @Get(':problem')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Listar startup por problema' })
   @ApiResponse({ status: 200, description: 'Startup encontrada com sucesso' })
   @ApiResponse({ status: 404, description: 'Startup não encontrada' })
@@ -68,6 +78,8 @@ export class StartupController {
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Atualiza uma startup por ID' })
   @ApiConsumes('application/json')
   @ApiResponse({ status: 200, description: 'Startup atualizada com sucesso' })
@@ -82,6 +94,8 @@ export class StartupController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Deletar uma startup por ID' })
   @ApiResponse({ status: 200, description: 'Startup deletada com sucesso' })
   @ApiResponse({ status: 404, description: 'Startup não encontrada' })

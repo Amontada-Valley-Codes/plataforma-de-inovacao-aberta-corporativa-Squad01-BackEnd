@@ -4,14 +4,58 @@ import { $Enums, Prisma } from '@prisma/client';
 import { AnyFilesInterceptor } from '@nestjs/platform-express';
 import { createStartupDTO } from './dto/create-startup.dto';
 import { UpdateStartupDTO } from './dto/update-startup.dto';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class StartupService {
   constructor(private prisma: PrismaService) { }
 
   async create(data: createStartupDTO) {
-    return this.prisma.startup.create({ data });
+    const startupExists = await this.prisma.startup.findUnique({
+      where: { cnpj: data.cnpj },
+    });
+
+    if (startupExists) {
+      throw new ConflictException('CNPJ já cadastrado');
+    }
+
+    const userExists = await this.prisma.user.findUnique({where: { email: data.emailUser }});
+    if (userExists) {
+      throw new ConflictException('Email de usuário já cadastrado');
+    }
+
+    await this.prisma.startup.create({ data: {
+      name: data.name,
+      cnpj: data.cnpj,
+      segment: data.segment,
+      problem: data.problem,
+      technology: data.technology,
+      stage: data.stage,
+      location: data.location,
+      founders: data.founders,
+      pitch: data.pitch,
+      links: data.links
+      }
+    });
+
+    const startup = await this.prisma.startup.findUnique({ where: { cnpj: data.cnpj } }) as any
+    if (!startup) {
+      throw new ConflictException('Startup não encontrada após criação');
+    }
+    
+    const hash = await bcrypt.hash(data.passwordUser, 10)
+
+    const createUser = await this.prisma.user.create({data: {
+      name: data.nameUser,
+      email: data.emailUser,
+      password: hash,
+      startupId: startup.id,
+      role: 'STARTUP'
+    }});
+
+    return { message: 'Startup criada com sucesso', startup , createUser  };
   }
+
 
   async findAll() {
     return this.prisma.startup.findMany();
