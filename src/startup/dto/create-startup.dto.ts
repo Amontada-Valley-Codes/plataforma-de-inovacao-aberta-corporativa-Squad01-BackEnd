@@ -73,4 +73,29 @@ export class createStartupDTO {
     })
     @IsString()
     links: string
+
+    @ApiProperty({
+        description: 'Nome do usuário administrador da startup',
+        example: 'Felipe'
+    })
+    @IsString()
+    nameUser: string
+
+    @ApiProperty({
+        description: 'Email do usuário administrador da startup',
+        example: "felipe@gmail.com"
+    })
+    @IsString()
+    emailUser: string
+
+    @ApiProperty({
+        description: 'Senha do usuário administrador da startup',
+        example: "123456"
+    })
+    @IsString()
+    passwordUser: string
+
+
+
+
 }
