@@ -7,11 +7,12 @@ import { AvaliadorGuard } from "src/auth/avaliador-auth.guard";
 import { AdminGuard } from "src/auth/admin.guard";
 import { RolesOrGuard } from "src/auth/rolesOrGuard.guard";
 import { GestorGuard } from "src/auth/gestor-auth.guard";
+import { CloudinaryService } from "src/auth/cloudinary.service";
 
 @Module({
     imports: [PrismaModule],
     controllers: [ChallengeController],
-    providers: [ChallengeService, ComumGuard, AvaliadorGuard, GestorGuard, AdminGuard, RolesOrGuard],
+    providers: [ChallengeService, ComumGuard, AvaliadorGuard, GestorGuard, AdminGuard, RolesOrGuard, CloudinaryService],
     exports: [ChallengeService]
 })
 

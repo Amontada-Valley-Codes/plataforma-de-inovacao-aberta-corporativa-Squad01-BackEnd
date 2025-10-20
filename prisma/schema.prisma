@@ -58,7 +58,7 @@ model Challenges {
   ideas       Idea[]
   connections Connections[]
   poc         Poc[]
-  images      String
+  images      Json?
   tags        Tags
   categoria   CategoriaChallenges
   createdAt   DateTime        @default(now())
