@@ -9,6 +9,7 @@ import { FileFieldsInterceptor } from "@nestjs/platform-express";
 import { Express } from "express";
 import { CloudinaryService } from "src/auth/cloudinary.service";
 
+
 @UseGuards(JwtAuthGuard, RolesOrGuard)
 @ApiBearerAuth()
 @Controller('challenges')
@@ -103,6 +104,7 @@ export class ChallengeController {
     @ApiResponse({ status: 200, description: 'Lista de desafios paginada retornada com sucesso' })
     @ApiResponse({ status: 404, description: 'Desafios não encontrado' })
     @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
+    
     findAllPaginated(@Query('page') page: string, @Query('limit') limit: string) {
         return this.challengeService.findAllPaginated(
             page ? parseInt(page) : 1,

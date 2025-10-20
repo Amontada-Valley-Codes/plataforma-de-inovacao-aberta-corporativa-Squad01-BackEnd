@@ -3,6 +3,7 @@ import { ComumGuard } from "./comum-auth.guard";
 import { AvaliadorGuard } from "./avaliador-auth.guard";
 import { GestorGuard } from "./gestor-auth.guard";
 import { AdminGuard } from "./admin.guard";
+import { StartupGuard } from "./startup-auth.guard";
 
 @Injectable()
 export class RolesOrGuard implements CanActivate {
@@ -11,6 +12,7 @@ export class RolesOrGuard implements CanActivate {
         private readonly avaliadorGuard: AvaliadorGuard,
         private readonly gestorGuard: GestorGuard,
         private readonly adminGuard: AdminGuard,
+        private readonly startupGuard: StartupGuard,
     ) {}
 
     async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -18,7 +20,8 @@ export class RolesOrGuard implements CanActivate {
             (await this.comumGuard.canActivate(context)) ||
             (await this.avaliadorGuard.canActivate(context)) ||
             (await this.gestorGuard.canActivate(context)) ||
-            (await this.adminGuard.canActivate(context))
+            (await this.adminGuard.canActivate(context)) ||
+            (await this.startupGuard.canActivate(context))
         );
     }
 }
