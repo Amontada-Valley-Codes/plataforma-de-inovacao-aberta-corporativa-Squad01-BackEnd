@@ -1,32 +1,108 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Query, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Post, Put, Query, Req, UploadedFiles, UseGuards, UseInterceptors } from "@nestjs/common";
 import { CreateChallengeDTO } from "./dto/create-challenge.dto";
 import { ChallengeService } from "./challenge.service";
 import { UpdateChallengeDTO } from "./dto/uptade-challenge.dto";
-import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiResponse } from "@nestjs/swagger";
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { RolesOrGuard } from "../auth/rolesOrGuard.guard";
+import { FileFieldsInterceptor } from "@nestjs/platform-express";
+import { Express } from "express";
+import { CloudinaryService } from "src/auth/cloudinary.service";
 
 @UseGuards(JwtAuthGuard, RolesOrGuard)
 @ApiBearerAuth()
 @Controller('challenges')
 export class ChallengeController {
-    constructor (private readonly challengeService: ChallengeService) {}
+    constructor(private readonly challengeService: ChallengeService, private cloudinary: CloudinaryService) { }
 
     @Post()
-    @ApiOperation({ summary: 'Criar um novo desafio '})
-    @ApiConsumes('application/json')
-    @ApiResponse({status: 200, description: 'Desafio criado com sucesso'})
-    @ApiResponse({status: 404, description: 'Desafio não encontrado'})
-    @ApiResponse({status: 500, description: 'Erro interno no servidor'})
-    create(@Body() dto: CreateChallengeDTO) {
-        return this.challengeService.create(dto)
+    @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 1 }]))
+    @ApiOperation({ summary: 'Criar um novo desafio ' })
+    @ApiConsumes('multipart/form-data')
+    @ApiConsumes('multipart/form-data')
+    @ApiBody({
+        description: 'Dados para criar um novo desafio (multipart/form-data)',
+        required: true,
+        schema: {
+            type: 'object',
+            properties: {
+                name: {
+                    type: 'string',
+                    example: 'Desafio de Inovação em Sustentabilidade',
+                },
+                startDate: {
+                    type: 'string',
+                    format: 'date',
+                    example: '2025-11-01',
+                },
+                endDate: {
+                    type: 'string',
+                    format: 'date',
+                    example: '2026-01-15',
+                },
+                area: {
+                    type: 'string',
+                    example: 'Energias Renováveis',
+                },
+                description: {
+                    type: 'string',
+                    example:
+                        'Buscamos soluções criativas e tecnológicas para reduzir o desperdício energético em ambientes industriais.',
+                },
+                typePublication: {
+                    type: 'string',
+                    enum: ['PUBLICO', 'RESTRITO'],
+                    example: 'PUBLICO',
+                },
+                status: {
+                    type: 'string',
+                    enum: ['ATIVO', 'INATIVO'],
+                    example: 'ATIVO',
+                },
+                companyId: {
+                    type: 'string',
+                    example: 'empresa-123',
+                },
+                tags: {
+                    type: 'string',
+                    enum: ['IA', 'FINTECH', 'SUSTENTABILIDADE', 'EDTECH'],
+                    example: 'SUSTENTABILIDADE',
+                },
+                categoria: {
+                    type: 'string',
+                    enum: ['TECNOLOGIA', 'SOCIAL', 'AMBIENTAL', 'EDUCACIONAL'],
+                    example: 'AMBIENTAL',
+                },
+                images: {
+                    type: 'string',
+                    format: 'binary',
+                    description: 'Upload de imagem (aceita apenas 1 arquivo)',
+                },
+            },
+        },
+    })  
+    @ApiResponse({ status: 200, description: 'Desafio criado com sucesso' })
+    @ApiResponse({ status: 404, description: 'Desafio não encontrado' })
+    @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
+    async create(@Body() dto: CreateChallengeDTO, @Req() req, @UploadedFiles() files: { images?: Express.Multer.File[] }) {
+        const imgUrls = files.images
+            ? await Promise.all(
+                files.images.map(file =>
+                    this.cloudinary.uploadImage(file.buffer)
+                )
+            ) : []
+        const dtoWithImages = {
+            ...dto,
+            images: imgUrls
+        }
+        return this.challengeService.create(dtoWithImages)
     }
 
     @Get('findAllPaginated')
-    @ApiOperation({ summary: 'Listar todos os desafios paginados'})
-    @ApiResponse({status: 200, description: 'Lista de desafios paginada retornada com sucesso'})
-    @ApiResponse({status: 404, description: 'Desafios não encontrado'})
-    @ApiResponse({status: 500, description: 'Erro interno no servidor'})
+    @ApiOperation({ summary: 'Listar todos os desafios paginados' })
+    @ApiResponse({ status: 200, description: 'Lista de desafios paginada retornada com sucesso' })
+    @ApiResponse({ status: 404, description: 'Desafios não encontrado' })
+    @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
     findAllPaginated(@Query('page') page: string, @Query('limit') limit: string) {
         return this.challengeService.findAllPaginated(
             page ? parseInt(page) : 1,
@@ -35,57 +111,57 @@ export class ChallengeController {
     }
 
     @Get('findByPublic')
-    @ApiOperation({ summary: 'Listar os desafios públicos '})
-    @ApiResponse({status: 200, description: 'Lista de desafios públicos retornado com sucesso'})
-    @ApiResponse({status: 404, description: 'Desafios não encontrado'})
-    @ApiResponse({status: 500, description: 'Erro interno no servidor'})
-    findByPublic(){
+    @ApiOperation({ summary: 'Listar os desafios públicos ' })
+    @ApiResponse({ status: 200, description: 'Lista de desafios públicos retornado com sucesso' })
+    @ApiResponse({ status: 404, description: 'Desafios não encontrado' })
+    @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
+    findByPublic() {
         return this.challengeService.findByPublic()
     }
 
     @Get('findByRestricted')
-    @ApiOperation({ summary: 'Listar os desafios restritos '})
-    @ApiResponse({status: 200, description: 'Lista de desafios restritos retornado com sucesso'})
-    @ApiResponse({status: 404, description: 'Desafio não encontrado'})
-    @ApiResponse({status: 500, description: 'Erro interno no servidor'})
-    findByRestricted(){
+    @ApiOperation({ summary: 'Listar os desafios restritos ' })
+    @ApiResponse({ status: 200, description: 'Lista de desafios restritos retornado com sucesso' })
+    @ApiResponse({ status: 404, description: 'Desafio não encontrado' })
+    @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
+    findByRestricted() {
         return this.challengeService.findByRestricted()
     }
 
     @Get('findByCompany/:companyId')
-    @ApiOperation({ summary: 'Listar os desafios por empresa '})
-    @ApiResponse({status: 200, description: 'Lista de desafios por empresa retornada com sucesso'})
-    @ApiResponse({status: 404, description: 'Desafios não encontrado'})
-    @ApiResponse({status: 500, description: 'Erro interno no servidor'})
-    findByCompany(@Param('companyId') companyId: string){
+    @ApiOperation({ summary: 'Listar os desafios por empresa ' })
+    @ApiResponse({ status: 200, description: 'Lista de desafios por empresa retornada com sucesso' })
+    @ApiResponse({ status: 404, description: 'Desafios não encontrado' })
+    @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
+    findByCompany(@Param('companyId') companyId: string) {
         return this.challengeService.findByCompany(companyId)
     }
 
     @Get(':id')
-    @ApiOperation({ summary: 'Listar o desafio por id '})
-    @ApiResponse({status: 200, description: 'Desafio encontrado com sucesso'})
-    @ApiResponse({status: 404, description: 'Desafio não encontrado'})
-    @ApiResponse({status: 500, description: 'Erro interno no servidor'})
-    findById(@Param('id') id: string){
+    @ApiOperation({ summary: 'Listar o desafio por id ' })
+    @ApiResponse({ status: 200, description: 'Desafio encontrado com sucesso' })
+    @ApiResponse({ status: 404, description: 'Desafio não encontrado' })
+    @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
+    findById(@Param('id') id: string) {
         return this.challengeService.findById(id)
     }
 
     @Put(':id')
-    @ApiOperation({ summary: 'Atualizar um desafio por ID '})
+    @ApiOperation({ summary: 'Atualizar um desafio por ID ' })
     @ApiConsumes('application/json')
-    @ApiResponse({status: 200, description: 'Desafio atualizado com sucesso'})
-    @ApiResponse({status: 400, description: 'Dados inválidos'})
-    @ApiResponse({status: 404, description: 'Desafio não encontrado'})
-    @ApiResponse({status: 500, description: 'Erro interno no servidor'})
+    @ApiResponse({ status: 200, description: 'Desafio atualizado com sucesso' })
+    @ApiResponse({ status: 400, description: 'Dados inválidos' })
+    @ApiResponse({ status: 404, description: 'Desafio não encontrado' })
+    @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
     update(@Param('id') id: string, @Body() dto: UpdateChallengeDTO) {
         return this.challengeService.update(id, dto)
     }
 
     @Delete(':id')
-    @ApiOperation({ summary: 'Deletar um desafio por ID '})
-    @ApiResponse({status: 200, description: 'Desafio deletado com sucesso'})
-    @ApiResponse({status: 404, description: 'Desafio não encontrado'})
-    @ApiResponse({status: 500, description: 'Erro interno no servidor'})
+    @ApiOperation({ summary: 'Deletar um desafio por ID ' })
+    @ApiResponse({ status: 200, description: 'Desafio deletado com sucesso' })
+    @ApiResponse({ status: 404, description: 'Desafio não encontrado' })
+    @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
     delete(@Param('id') id: string) {
         return this.challengeService.delete(id)
     }

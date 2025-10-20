@@ -4,7 +4,7 @@ import { CreateUserDto } from './dto/createUserDTO';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { LoginDto } from './dto/login.dto';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { File, MulterFile } from "multer";
+import { Express } from "express";
 import { CloudinaryService } from './cloudinary.service';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 
@@ -18,8 +18,8 @@ export class AuthController {
   //------------------------------------------------------------------------------------------------------------------------------------//
 
   @Post('register')
-  // @UseGuards(JwtAuthGuard)
-  // @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 1 }]))
   @ApiConsumes('multipart/form-data')
   @ApiOperation({ summary: 'Registrar novo Gestor' })
@@ -47,7 +47,7 @@ export class AuthController {
   @ApiResponse({ status: 400, description: 'Dados inválidos.' })
   @ApiResponse({ status: 401, description: 'Não autorizado.' })
   @ApiResponse({ status: 500, description: 'Erro interno do servidor.' })
-  async register(@Body() dto: CreateUserDto, @Req() req, @UploadedFiles() files: { images?: MulterFile.File[] }) {
+  async register(@Body() dto: CreateUserDto, @Req() req, @UploadedFiles() files: { images?: Express.Multer.File[] }) {
     const user = req.user;
     
     const imgUrls = files.images

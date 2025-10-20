@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger"
-import { CategoriaChallenges, Stage, Status, Tags, TypePublication } from "@prisma/client"
-import { IsDate, IsEnum, IsNotEmpty, IsOptional, isString, IsString } from "class-validator"
+import { CategoriaChallenges, Status, Tags, TypePublication } from "@prisma/client"
+import { IsDate, IsEnum, IsOptional, IsString } from "class-validator"
 import { Type } from "class-transformer"
 
 export class CreateChallengeDTO {
@@ -13,7 +13,8 @@ export class CreateChallengeDTO {
 
     @ApiProperty({
         description: 'Data do Início do Projeto',
-        example: '2024-01-15'
+        example: '2024-01-15',
+        type: String
     })
     @IsDate()
     @Type(() => Date)
@@ -21,7 +22,8 @@ export class CreateChallengeDTO {
 
     @ApiProperty({
         description: 'Data Final do Projeto',
-        example: '2024-03-15'
+        example: '2024-03-15',
+        type: String
     })
     @IsDate()
     @Type(() => Date)
@@ -67,11 +69,13 @@ export class CreateChallengeDTO {
 
     @ApiProperty({
         description: 'Imagem referente ao Desafio',
-        example: 'https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.hostmidia.com.br%2Fblog%2Fo-que-e-tecnologia%2F&psig=AOvVaw0XSk1Oe-yUn3829WlojhNl&ust=1759941600116000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCJjdysHDkpADFQAAAAAdAAAAABAE'
+        type: 'string',
+        format: 'binary',
+        required: false,
+        isArray: true
     })
-    @IsNotEmpty()
-    @IsString()
-    images: string
+    @IsOptional()
+    images: any
 
     @ApiProperty({
         description: 'Tag referente ao Desafio',
