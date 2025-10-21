@@ -4,8 +4,8 @@ import { CreateCommentsDto } from './dto/createCommentsDto';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
-@UseGuards(JwtAuthGuard)
-@ApiBearerAuth()
+// @UseGuards(JwtAuthGuard)
+// @ApiBearerAuth()
 @Controller('comments')
 export class CommentsController {
     constructor(private commentsService: CommentsService) {}
