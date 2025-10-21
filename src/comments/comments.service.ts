@@ -21,7 +21,7 @@ export class CommentsService {
         }
 
         // Nova Lógica de Permissão
-        const isAdmin = role === 'ADMIN';
+        const isAdmin = role === 'ADMIN' || role === 'STARTUP';
         const isOwner = existing.companyId === companyId;
         const isPublicChallenge = data.commentableType === 'CHALLENGE' && (existing as any).typePublication === 'PUBLICO';
 
@@ -54,7 +54,7 @@ export class CommentsService {
         }
         
         // Nova Lógica de Permissão
-        const isAdmin = role === 'ADMIN';
+        const isAdmin = role === 'ADMIN' || role === 'STARTUP';
         const isOwner = entity.companyId === companyId;
         const isPublicChallenge = type === 'CHALLENGE' && (entity as any).typePublication === 'PUBLICO';
         
