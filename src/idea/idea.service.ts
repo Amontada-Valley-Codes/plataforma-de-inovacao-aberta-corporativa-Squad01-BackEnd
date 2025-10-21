@@ -6,13 +6,52 @@ import { UpdateIdeaDto } from './dto/updateIdeaDto';
 
 @Injectable()
 export class IdeaService {
-    constructor(private prisma: PrismaService){}
+    constructor(private readonly prisma: PrismaService){}
 
-    async create(data: CreateIdeaDto){
+    async create(data: CreateIdeaDto) {
+        // 1. Encontrar o desafio para obter o companyId
+        const challenge = await this.prisma.challenges.findUnique({
+            where: { id: data.challengeId },
+        });
+
+        if (!challenge) {
+            throw new NotFoundException(`Desafio com ID "${data.challengeId}" não encontrado.`);
+        }
         
-        return await this.prisma.idea.create({data})
-    }
+        // 💡 *** CORREÇÃO APLICADA AQUI *** 💡
+        // 2. Validar se o desafio tem uma empresa associada
+        if (!challenge.companyId) {
+            throw new BadRequestException(
+                `O desafio "${challenge.name}" não está associado a uma empresa e não pode receber ideias.`
+            );
+        }
 
+        // 3. Usar o companyId validado do desafio para criar a ideia
+        const idea = await this.prisma.idea.create({
+            data: {
+                title: data.title,
+                description: data.description,
+                stage: data.stage,
+                priority: data.priority,
+                author: {
+                    connect: {
+                        id: data.authorId,
+                    },
+                },
+                challenge: {
+                    connect: {
+                        id: data.challengeId,
+                    },
+                },
+                company: { 
+                    connect: {
+                        id: challenge.companyId, // Agora é seguro usar, pois sabemos que não é nulo
+                    },
+                },
+            },
+        });
+        return idea;
+    }
     async getAllIdeas(){
         return await this.prisma.idea.findMany()
     }

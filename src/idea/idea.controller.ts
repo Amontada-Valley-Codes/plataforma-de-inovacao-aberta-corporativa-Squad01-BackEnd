@@ -21,13 +21,9 @@ export class IdeaController {
     @ApiResponse({status: 201, description: 'A ideia foi criada com sucesso.'})
     @ApiResponse({status: 400, description: 'Bad Request.'})
     @ApiResponse({status: 500, description: 'Internal Server Error.'})
-    create (@Body() data: CreateIdeaDto){
-
-        const dataIdea = {
-            ...data,
-            votes: 0
-        }
-        return this.ideaService.create(dataIdea)
+    create(@Body() createIdeaDto: CreateIdeaDto) {
+        // 💡 MUDANÇA: Não passamos mais o companyId do usuário para o serviço.
+        return this.ideaService.create(createIdeaDto);
     }
 
     @Get()
