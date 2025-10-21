@@ -7,8 +7,7 @@ import { CommentableType } from '@prisma/client';
 export class CommentsService {
     constructor(private prisma: PrismaService) {}
 
-    async create(data: CreateCommentsDto, companyId: string, userId: string){
-
+    async create(data: CreateCommentsDto, companyId: string, userId: string, role: string) {
         if (!['CHALLENGE', 'IDEA'].includes(data.commentableType)) {
             throw new BadRequestException('Tipo de comentário inválido.');
         }
@@ -21,9 +20,12 @@ export class CommentsService {
             throw new NotFoundException('Entidade comentável não encontrada.');
         }
 
+        // Nova Lógica de Permissão
+        const isAdmin = role === 'ADMIN';
         const isOwner = existing.companyId === companyId;
+        const isPublicChallenge = data.commentableType === 'CHALLENGE' && (existing as any).typePublication === 'PUBLICO';
 
-        if (!isOwner) {
+        if (!isAdmin && !isOwner && !isPublicChallenge) {
             throw new ForbiddenException('Você não tem permissão para comentar neste item.');
         }
 
@@ -35,38 +37,42 @@ export class CommentsService {
                 evaluationsId: data.evaluationsId,
                 authorId: userId
             }
-            
-        })
+        });
     }
 
-    async findByEntity(id: string, type: CommentableType, companyId: string){
+    async findByEntity(id: string, type: CommentableType, companyId: string, role: string) {
         if (!['CHALLENGE', 'IDEA'].includes(type)) {
             throw new BadRequestException('Tipo de comentário inválido.');
-          }
+        }
 
-          const entity =
-            type === 'CHALLENGE'
-              ? await this.prisma.challenges.findUnique({ where: { id } })
-              : await this.prisma.idea.findUnique({ where: { id } });
+        const entity = type === 'CHALLENGE'
+            ? await this.prisma.challenges.findUnique({ where: { id } })
+            : await this.prisma.idea.findUnique({ where: { id } });
         
-          if (!entity) {
+        if (!entity) {
             throw new NotFoundException('Entidade comentável não encontrada.');
-          }
+        }
         
-          const isOwner = entity.companyId === companyId;
+        // Nova Lógica de Permissão
+        const isAdmin = role === 'ADMIN';
+        const isOwner = entity.companyId === companyId;
+        const isPublicChallenge = type === 'CHALLENGE' && (entity as any).typePublication === 'PUBLICO';
         
-          if (!isOwner) {
+        // Permite o acesso se:
+        // 1. O usuário for ADMIN, OU
+        // 2. O usuário pertencer à mesma empresa que a entidade, OU
+        // 3. A entidade for um Desafio PÚBLICO
+        if (!isAdmin && !isOwner && !isPublicChallenge) {
             throw new ForbiddenException('Você não tem permissão para ver os comentários deste item.');
-          }
+        }
 
-
-          return this.prisma.comments.findMany({
+        return this.prisma.comments.findMany({
             where: { commentableId: id, commentableType: type },
             orderBy: { createdAt: 'desc' },
             include: {
-              author: { select: { id: true, name: true, email: true } },
+                author: { select: { id: true, name: true, email: true } },
             },
-          });
+        });
     }
 
     async delete(id: string, authorId: string, role: string){
