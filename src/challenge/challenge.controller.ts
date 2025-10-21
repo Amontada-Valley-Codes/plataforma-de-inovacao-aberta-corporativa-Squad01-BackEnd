@@ -10,12 +10,13 @@ import { Express } from "express";
 import { CloudinaryService } from "src/auth/cloudinary.service";
 
 
-@UseGuards(JwtAuthGuard, RolesOrGuard)
-@ApiBearerAuth()
+
 @Controller('challenges')
 export class ChallengeController {
     constructor(private readonly challengeService: ChallengeService, private cloudinary: CloudinaryService) { }
 
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
+    @ApiBearerAuth()
     @Post()
     @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 1 }]))
     @ApiOperation({ summary: 'Criar um novo desafio ' })
@@ -99,6 +100,8 @@ export class ChallengeController {
         return this.challengeService.create(dtoWithImages)
     }
 
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
+    @ApiBearerAuth()
     @Get('findAllPaginated')
     @ApiOperation({ summary: 'Listar todos os desafios paginados' })
     @ApiResponse({ status: 200, description: 'Lista de desafios paginada retornada com sucesso' })
@@ -121,6 +124,8 @@ export class ChallengeController {
         return this.challengeService.findByPublic()
     }
 
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
+    @ApiBearerAuth()
     @Get('findByRestricted')
     @ApiOperation({ summary: 'Listar os desafios restritos ' })
     @ApiResponse({ status: 200, description: 'Lista de desafios restritos retornado com sucesso' })
@@ -130,6 +135,8 @@ export class ChallengeController {
         return this.challengeService.findByRestricted()
     }
 
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
+    @ApiBearerAuth()
     @Get('findByCompany/:companyId')
     @ApiOperation({ summary: 'Listar os desafios por empresa ' })
     @ApiResponse({ status: 200, description: 'Lista de desafios por empresa retornada com sucesso' })
@@ -139,6 +146,8 @@ export class ChallengeController {
         return this.challengeService.findByCompany(companyId)
     }
 
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
+    @ApiBearerAuth()
     @Get(':id')
     @ApiOperation({ summary: 'Listar o desafio por id ' })
     @ApiResponse({ status: 200, description: 'Desafio encontrado com sucesso' })
@@ -148,6 +157,8 @@ export class ChallengeController {
         return this.challengeService.findById(id)
     }
 
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
+    @ApiBearerAuth()
     @Put(':id')
     @ApiOperation({ summary: 'Atualizar um desafio por ID ' })
     @ApiConsumes('application/json')
@@ -159,6 +170,8 @@ export class ChallengeController {
         return this.challengeService.update(id, dto)
     }
 
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
+    @ApiBearerAuth()
     @Delete(':id')
     @ApiOperation({ summary: 'Deletar um desafio por ID ' })
     @ApiResponse({ status: 200, description: 'Desafio deletado com sucesso' })
