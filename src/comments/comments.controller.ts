@@ -6,12 +6,12 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
 
 
-@UseGuards(JwtAuthGuard, RolesOrGuard)
-@ApiBearerAuth()
+
 @Controller('comments')
 export class CommentsController {
     constructor(private commentsService: CommentsService) {}
-
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @Post()
     @ApiOperation({ summary: 'Criar um novo comentário' })
     @ApiConsumes('application/json')
@@ -25,6 +25,7 @@ export class CommentsController {
     return this.commentsService.create(data, companyId, authorId);
     }
 
+    @UseGuards(JwtAuthGuard)
     @Get(':id/:type')
     @ApiOperation({ summary: 'Listar comentários por entidade' })
     @ApiConsumes('application/json')
@@ -36,6 +37,8 @@ export class CommentsController {
         return this.commentsService.findByEntity(id, type as any, companyId);
     }
 
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
+    @ApiBearerAuth()
     @Delete(':id')
     @ApiOperation({ summary: 'Deletar um comentário' })
     @ApiConsumes('application/json')
