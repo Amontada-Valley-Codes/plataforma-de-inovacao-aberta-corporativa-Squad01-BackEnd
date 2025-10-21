@@ -7,11 +7,13 @@ import { GestorGuard } from "src/auth/gestor-auth.guard";
 import { AvaliadorGuard } from "src/auth/avaliador-auth.guard";
 import { ComumGuard } from "src/auth/comum-auth.guard";
 import { AdminGuard } from "src/auth/admin.guard";
+import { StartupGuard } from "src/auth/startup-auth.guard";
+
 
 
 @Module({
     imports: [PrismaModule],
-    providers: [ConnectionsService, RolesOrGuard, GestorGuard, AvaliadorGuard, ComumGuard, AdminGuard],
+    providers: [ConnectionsService, RolesOrGuard, GestorGuard, AvaliadorGuard, ComumGuard, AdminGuard, StartupGuard],
     controllers: [ConnectionsController],
     exports: [ConnectionsService]
 })

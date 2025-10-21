@@ -7,6 +7,7 @@ import { AvaliadorGuard } from "src/auth/avaliador-auth.guard";
 import { GestorGuard } from "src/auth/gestor-auth.guard";
 import { RolesOrGuard } from "src/auth/rolesOrGuard.guard";
 import { AdminGuard } from "src/auth/admin.guard";
+import { StartupGuard } from "src/auth/startup-auth.guard";
 
 @Module({
     imports: [PrismaModule],
@@ -17,7 +18,8 @@ import { AdminGuard } from "src/auth/admin.guard";
         AvaliadorGuard,
         GestorGuard,
         RolesOrGuard,
-        AdminGuard
+        AdminGuard,
+        StartupGuard
     ]
 })
 export class POCModule {}
