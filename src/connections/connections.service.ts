@@ -93,6 +93,35 @@ export class ConnectionsService {
         })
     }
 
+    async findByStartup(startupId: string) {
+    const connections = await this.prisma.connections.findMany({
+      where: {
+        startupId: startupId,
+      },
+      include: {
+        company: { // Inclui os dados da empresa conectada
+          select: {
+            name: true,
+          },
+        },
+        challenges: { // Inclui os dados do desafio relacionado
+          select: {
+            name: true,
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+
+    if (!connections) {
+      throw new NotFoundException(`Nenhuma conexão encontrada para a startup com ID ${startupId}`);
+    }
+
+    return connections;
+  }
+
     async delete(id: string) {
         try {
             return this.prisma.connections.delete({

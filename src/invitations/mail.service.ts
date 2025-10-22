@@ -25,7 +25,7 @@ export class MailService {
     const link = `${frontendUrl}?token=${token}`;
 
     const mailOptions = {
-      from: process.env.MAIL_FROM || 'no-reply@example.com',
+      from:'CO.INOVA <nao-responda@plataforma-inovacao.app.br>',
       to,
       subject: 'Convite para registo',
       html: `

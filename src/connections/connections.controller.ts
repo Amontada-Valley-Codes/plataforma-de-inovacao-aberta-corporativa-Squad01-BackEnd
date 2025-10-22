@@ -5,6 +5,8 @@ import { UpdateConnectionDTO } from "./dto/update-connections.dto";
 import { ApiBearerAuth, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { RolesOrGuard } from "../auth/rolesOrGuard.guard";
+import { Roles } from "src/auth/roles.decorator";
+
 
 @UseGuards(JwtAuthGuard, RolesOrGuard)
 @ApiBearerAuth()
@@ -36,6 +38,12 @@ export class ConnectionsController {
     @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
     findUnique(@Param('id') id: string) {
         return this.service.findUnique(id)
+    }
+
+    @Get('startup/:startupId')
+    @Roles('STARTUP', 'ADMIN') // Apenas Startups ou Admins podem acessar
+    findByStartup(@Param('startupId') startupId: string) {
+        return this.service.findByStartup(startupId);
     }
 
     @Put(':id')
