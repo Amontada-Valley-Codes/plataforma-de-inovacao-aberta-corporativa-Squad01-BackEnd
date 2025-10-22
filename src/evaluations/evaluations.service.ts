@@ -7,15 +7,41 @@ import { UpdateEvaluationDto } from './dto/update-evaluation.dto';
 export class EvaluationsService {
   constructor(private prisma: PrismaService) {}
 
-  async create(dto: CreateEvaluationDto) {
-    return this.prisma.evaluations.create({
+  async create(createEvaluationDto: CreateEvaluationDto) {
+    const { ideaId, evaluatorId, stage, criteria } = createEvaluationDto;
+
+    const ideaExists = await this.prisma.idea.findUnique({ where: { id: ideaId } });
+    if (!ideaExists) {
+      throw new NotFoundException(`Idea com ID ${ideaId} não encontrada.`);
+    }
+
+    const evaluatorExists = await this.prisma.user.findUnique({ where: { id: evaluatorId } });
+    if (!evaluatorExists) {
+      throw new NotFoundException(`Avaliador com ID ${evaluatorId} não encontrado.`);
+    }
+
+    // 💡 INÍCIO DA CORREÇÃO
+    // Transforma o objeto 'criteria' em um array de registros para o Prisma.
+    const criteriaForDb = criteria 
+      ? Object.entries(criteria).map(([key, value]) => ({
+          name: key, // Ex: 'alignment', 'viability'
+          value: typeof value === 'boolean' ? value : value === 'true', // Garante boolean para o campo 'value'
+        }))
+      : [];
+    // 💡 FIM DA CORREÇÃO
+
+    const evaluation = await this.prisma.evaluations.create({
       data: {
-        stage: dto.stage,
-        ideaId: dto.ideaId,
-        evaluatorId: dto.evaluatorId,
-        criteria: dto.criteria,
+        stage,
+        ideaId,
+        evaluatorId,
+        // 💡 USA A SINTAXE DE CRIAÇÃO RELACIONAL DO PRISMA
+        criteria: {
+          create: criteriaForDb,
+        },
       },
     });
+    return evaluation;
   }
 
   async findAll() {
