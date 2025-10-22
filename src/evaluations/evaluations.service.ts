@@ -13,6 +13,7 @@ export class EvaluationsService {
         stage: dto.stage,
         ideaId: dto.ideaId,
         evaluatorId: dto.evaluatorId,
+        criteria: dto.criteria,
       },
     });
   }

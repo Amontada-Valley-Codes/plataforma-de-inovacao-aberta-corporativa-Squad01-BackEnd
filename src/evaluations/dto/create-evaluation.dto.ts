@@ -1,4 +1,4 @@
-import { IsEnum, IsNotEmpty, IsString } from 'class-validator';
+import { IsEnum, IsNotEmpty, IsString, IsObject, IsOptional } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { Stage } from '@prisma/client';
 
@@ -26,4 +26,9 @@ export class CreateEvaluationDto {
   @IsString()
   @IsNotEmpty()
   evaluatorId: string;
+
+  // 💡 ADICIONE ESTES CAMPOS
+    @IsObject()
+    @IsOptional()
+    criteria?: any;
 }
