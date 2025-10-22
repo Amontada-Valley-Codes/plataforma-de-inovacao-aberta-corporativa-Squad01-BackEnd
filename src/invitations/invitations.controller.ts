@@ -17,9 +17,11 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { GestorGuard } from '../auth/gestor-auth.guard';
 import { CompleteInvitationsDto } from './completeInvitationsDto';
+import { Roles } from 'src/auth/roles.decorator';
+import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
 
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesOrGuard)
   @ApiBearerAuth()
   @Controller('invitations')
   export class InvitationsController {
@@ -45,7 +47,7 @@ import { CompleteInvitationsDto } from './completeInvitationsDto';
     @ApiResponse({ status: 403, description: 'Forbidden. Apenas usuários com papel GESTOR podem enviar convites.' })
     @ApiResponse({ status: 400, description: 'Bad Request. Dados inválidos ou convite já enviado.' })
     @ApiResponse({ status: 500, description: 'Internal Server Error. Erro ao enviar o convite.' })
-    @UseGuards(GestorGuard)
+    @Roles('GESTOR', 'ADMIN')
     async sendInvitation(@Body() data: SendInvitationDto, @Req() req) {
     const user = req.user;
     let companyIdToSend: string;
