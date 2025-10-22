@@ -102,7 +102,7 @@ CREATE TABLE "public"."Evaluations" (
 CREATE TABLE "public"."ModelCriteria" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "value" BOOLEAN NOT NULL,
+    "value" TEXT NOT NULL,
     "evaluationsId" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
