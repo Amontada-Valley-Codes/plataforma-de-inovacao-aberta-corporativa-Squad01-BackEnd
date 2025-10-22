@@ -21,11 +21,12 @@ import {
   ApiParam,
 } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
 
 @ApiTags('Evaluations') // Nome do grupo no Swagger
 @ApiBearerAuth() // Mostra o campo "Authorize" (para JWT)
 @Controller('evaluations')
-@UseGuards(JwtAuthGuard, GestorGuard)
+@UseGuards(JwtAuthGuard, RolesOrGuard)
 export class EvaluationsController {
   constructor(private readonly evaluationsService: EvaluationsService) {}
 
