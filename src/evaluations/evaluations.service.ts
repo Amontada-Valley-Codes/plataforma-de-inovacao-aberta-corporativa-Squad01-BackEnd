@@ -25,7 +25,7 @@ export class EvaluationsService {
     const criteriaForDb = criteria 
       ? Object.entries(criteria).map(([key, value]) => ({
           name: key, // Ex: 'alignment', 'viability'
-          value: typeof value === 'boolean' ? value : value === 'true', // Garante boolean para o campo 'value'
+          value: String(value), // Garante que CUALQUER valor (boolean ou string) seja salvo como texto.
         }))
       : [];
     // 💡 FIM DA CORREÇÃO
@@ -35,7 +35,6 @@ export class EvaluationsService {
         stage,
         ideaId,
         evaluatorId,
-        // 💡 USA A SINTAXE DE CRIAÇÃO RELACIONAL DO PRISMA
         criteria: {
           create: criteriaForDb,
         },

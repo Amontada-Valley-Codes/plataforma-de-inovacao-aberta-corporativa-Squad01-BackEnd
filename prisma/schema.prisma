@@ -162,7 +162,7 @@ model Evaluations {
 model ModelCriteria {
   id            String      @id @default(uuid())
   name          String
-  value         Boolean
+  value         String
   evaluationsId String
   evaluations   Evaluations @relation(fields: [evaluationsId], references: [id])
   createdAt     DateTime    @default(now())
