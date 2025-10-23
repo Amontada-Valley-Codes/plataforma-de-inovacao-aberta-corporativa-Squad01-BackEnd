@@ -8,6 +8,7 @@ import { RolesOrGuard } from "../auth/rolesOrGuard.guard";
 import { FileFieldsInterceptor } from "@nestjs/platform-express";
 import { Express } from "express";
 import { CloudinaryService } from "src/auth/cloudinary.service";
+import { ImageObject } from "src/auth/types/image-object";
 
 
 
@@ -86,18 +87,33 @@ export class ChallengeController {
     @ApiResponse({ status: 200, description: 'Desafio criado com sucesso' })
     @ApiResponse({ status: 404, description: 'Desafio não encontrado' })
     @ApiResponse({ status: 500, description: 'Erro interno no servidor' })
-    async create(@Body() dto: CreateChallengeDTO, @Req() req, @UploadedFiles() files: { images?: Express.Multer.File[] }) {
-        const imgUrls = files.images
-            ? await Promise.all(
-                files.images.map(file =>
-                    this.cloudinary.uploadImage(file.buffer)
-                )
-            ) : []
+    @UseInterceptors(FileFieldsInterceptor([{ name: 'images', maxCount: 1 }]))
+    async create(
+        @Body() dto: CreateChallengeDTO, 
+        @Req() req, 
+        @UploadedFiles() files?: { images?: Express.Multer.File[] }
+    ) {
+        let imageUrls: string[] = [];
+
+        // Lógica de upload e extração da URL
+        if (files && files.images && files.images.length > 0) {
+            // 1. Faz o upload e recebe um array de ImageObject
+            const uploadResults: ImageObject[] = await Promise.all(
+                files.images.map(file => this.cloudinary.uploadImage(file.buffer))
+            );
+            // 2. 💡 CORREÇÃO: Extrai apenas a propriedade 'url' de cada objeto
+            imageUrls = uploadResults.map(result => result.url);
+
+        } else if (dto.images && dto.images.length > 0) {
+            imageUrls = dto.images;
+        }
+
         const dtoWithImages = {
             ...dto,
-            images: imgUrls
-        }
-        return this.challengeService.create(dtoWithImages)
+            images: imageUrls // Agora 'imageUrls' é corretamente um string[]
+        };
+        
+        return this.challengeService.create(dtoWithImages);
     }
 
     @UseGuards(JwtAuthGuard, RolesOrGuard)
