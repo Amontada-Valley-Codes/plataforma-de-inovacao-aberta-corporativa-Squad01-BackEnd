@@ -75,7 +75,7 @@ export class CreateChallengeDTO {
         isArray: true
     })
     @IsOptional()
-    images: any
+    images?: any
 
     @ApiProperty({
         description: 'Tag referente ao Desafio',
