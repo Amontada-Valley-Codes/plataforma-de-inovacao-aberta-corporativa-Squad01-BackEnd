@@ -131,6 +131,8 @@ export class ChallengeController {
         )
     }
 
+    
+
     @Get('findByPublic')
     @ApiOperation({ summary: 'Listar os desafios públicos ' })
     @ApiResponse({ status: 200, description: 'Lista de desafios públicos retornado com sucesso' })

@@ -5,6 +5,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { GestorGuard } from '../auth/gestor-auth.guard';
 import { AdminGuard } from '../auth/admin.guard';
 import { CreateUserDto } from '../auth/dto/createUserDTO';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
@@ -54,5 +55,12 @@ export class UserController {
     removeUserFromCompany(@Param("id") id: string, @Req() req){
         const {companyId} = req.user
         return this.userService.removeUserFromCompany(id, companyId)
+    }
+
+    @UseGuards(JwtAuthGuard)
+    @Put(':id')
+    // 💡 Use o UpdateUserDto aqui
+    update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+        return this.userService.update(id, updateUserDto);
     }
 }

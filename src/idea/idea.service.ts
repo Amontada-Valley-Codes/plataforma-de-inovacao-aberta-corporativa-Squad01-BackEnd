@@ -26,6 +26,8 @@ export class IdeaService {
             );
         }
 
+        
+
         // 3. Usar o companyId validado do desafio para criar a ideia
         const idea = await this.prisma.idea.create({
             data: {
@@ -55,6 +57,7 @@ export class IdeaService {
     async getAllIdeas(){
         return await this.prisma.idea.findMany()
     }
+
 
     async getIdeaById(id: string){
         const existing = await this.prisma.idea.findUnique({where: {id}})
