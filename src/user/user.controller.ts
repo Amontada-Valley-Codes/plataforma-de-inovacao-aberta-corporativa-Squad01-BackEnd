@@ -7,6 +7,7 @@ import { AdminGuard } from '../auth/admin.guard';
 import { CreateUserDto } from '../auth/dto/createUserDTO';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { Roles } from 'src/auth/roles.decorator';
+import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
 
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
@@ -45,28 +46,33 @@ export class UserController {
         return this.userService.deleteUser(id)
     }
     
+   
+    
+    @Put(":id/remove-from-company") 
+    @UseGuards(GestorGuard) 
     @ApiOperation({summary: "Remove um usuário da empresa"})
-    @UseGuards(GestorGuard)
     @ApiResponse({status: 200, description: "Usuário removido da empresa com sucesso."})
     @ApiResponse({status: 404, description: "Usuário não encontrado."})
     @ApiResponse({status: 401, description: "Não autorizado."})
     @ApiResponse({status: 403, description: "Acesso negado."})
     @ApiResponse({status: 500, description: "Erro interno do servidor."})
-    @Put(":id")
     removeUserFromCompany(@Param("id") id: string, @Req() req){
         const {companyId} = req.user
         return this.userService.removeUserFromCompany(id, companyId)
     }
 
-    @UseGuards(JwtAuthGuard)
+    
+    @Put(':id')
+    @UseGuards(RolesOrGuard) // Usa o guard de roles que criámos
+    @Roles('ADMIN', 'GESTOR', 'COMUM', 'AVALIADOR', 'STARTUP') // Apenas ADMIN e GESTOR podem atualizar
     @ApiOperation({ summary: 'Atualiza um usuário pelo ID' })
     @ApiResponse({ status: 200, description: 'Usuário atualizado com sucesso.' })
     @ApiResponse({ status: 404, description: 'Usuário não encontrado.' })
-    @ApiResponse({ status: 400, description: 'Dados inválidos fornecidos para atualização.' })
-    @Roles('ADMIN', 'GESTOR', 'COMUM')
-    @Put(':id')
-    // 💡 Use o UpdateUserDto aqui
+    @ApiResponse({ status: 401, description: 'Não autorizado.' })
+    @ApiResponse({ status: 403, description: 'Acesso negado.' })
+    @ApiResponse({ status: 500, description: 'Erro interno do servidor.' })
     update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
         return this.userService.update(id, updateUserDto);
     }
+    
 }
