@@ -6,6 +6,7 @@ import { GestorGuard } from '../auth/gestor-auth.guard';
 import { AdminGuard } from '../auth/admin.guard';
 import { CreateUserDto } from '../auth/dto/createUserDTO';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { Roles } from 'src/auth/roles.decorator';
 
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
@@ -58,6 +59,11 @@ export class UserController {
     }
 
     @UseGuards(JwtAuthGuard)
+    @ApiOperation({ summary: 'Atualiza um usuário pelo ID' })
+    @ApiResponse({ status: 200, description: 'Usuário atualizado com sucesso.' })
+    @ApiResponse({ status: 404, description: 'Usuário não encontrado.' })
+    @ApiResponse({ status: 400, description: 'Dados inválidos fornecidos para atualização.' })
+    @Roles('ADMIN', 'GESTOR', 'COMUM')
     @Put(':id')
     // 💡 Use o UpdateUserDto aqui
     update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
