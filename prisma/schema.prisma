@@ -164,7 +164,7 @@ model ModelCriteria {
   name          String
   value         String
   evaluationsId String
-  evaluations   Evaluations @relation(fields: [evaluationsId], references: [id])
+  evaluations   Evaluations @relation(fields: [evaluationsId], references: [id], onDelete: Cascade)
   createdAt     DateTime    @default(now())
 }
 
