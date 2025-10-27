@@ -113,7 +113,7 @@ model Idea {
   companyId   String
   company     Companies     @relation(fields: [companyId], references: [id])
   challengeId String
-  challenge   Challenges    @relation(fields: [challengeId], references: [id])
+  challenges  Challenges?   @relation(fields: [challengeId], references: [id], onDelete: Cascade)
   evaluations Evaluations[]
 }
 
@@ -198,7 +198,7 @@ model Connections {
   status      StatusConnectios
   history     Json
   challengeId String
-  challenges  Challenges       @relation(fields: [challengeId], references: [id])
+  challenges  Challenges?   @relation(fields: [challengeId], references: [id], onDelete: Cascade)
   startupId   String
   startup     Startup          @relation(fields: [startupId], references: [id])
   companyId   String
@@ -242,7 +242,7 @@ model Poc {
   userId       String
   user         User        @relation(fields: [userId], references: [id])
   challengesId String?
-  challenges   Challenges? @relation(fields: [challengesId], references: [id])
+  challenges   Challenges? @relation(fields: [challengesId], references: [id], onDelete: Cascade)
   startupId    String?
   startup      Startup?    @relation(fields: [startupId], references: [id])
   createdAt    DateTime    @default(now())
