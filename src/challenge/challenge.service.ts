@@ -65,7 +65,7 @@ export class ChallengeService {
         }
     }
 
-    
+
     async findByPublic() {
     return this.prismaService.challenges.findMany({
       where: {
@@ -143,14 +143,20 @@ export class ChallengeService {
     }
 
     async delete(id: string) {
-        try {
-            return await this.prismaService.challenges.delete({ where: { id } })
-        } catch {
-            throw new ConflictException(`
-                
-                Desafio com id ${id} não encontrado!
-                
-                `)
-        }
+    const existingChallenge = await this.prismaService.challenges.findUnique({
+      where: { id },
+    });
+
+    if (!existingChallenge) {
+      // 💡 CORREÇÃO: Use NotFoundException (404) que é mais apropriado
+      throw new NotFoundException(`Desafio com id ${id} não encontrado!`);
     }
+
+    // 💡 A lógica manual de apagar 'Idea' e 'Connections' foi removida.
+    // O "onDelete: Cascade" no schema vai tratar disto automaticamente.
+
+    return this.prismaService.challenges.delete({
+      where: { id },
+    });
+  }
 }
