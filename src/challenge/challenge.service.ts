@@ -65,15 +65,24 @@ export class ChallengeService {
         }
     }
 
+    
     async findByPublic() {
-        const allChallenge = await this.prismaService.challenges.findMany({
-            where: {
-                type: TypePublication.PUBLICO
-            }
-        })
-
-        return allChallenge
-    }
+    return this.prismaService.challenges.findMany({
+      where: {
+        type: TypePublication.PUBLICO,
+      },
+      // 💡 INÍCIO DA CORREÇÃO
+      // Adicione este bloco "include" para trazer os dados da empresa relacionada.
+      include: {
+        company: {
+          select: {
+            name: true, // Selecionamos apenas o nome, que é o que precisamos.
+          },
+        },
+      },
+      // 💡 FIM DA CORREÇÃO
+    });
+  }
 
     async findByCompany(companyId: string) {
         const allChallenge = await this.prismaService.challenges.findMany({
