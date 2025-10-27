@@ -40,7 +40,7 @@ export class IdeaService {
                         id: data.authorId,
                     },
                 },
-                challenge: {
+                challenges: {
                     connect: {
                         id: data.challengeId,
                     },
