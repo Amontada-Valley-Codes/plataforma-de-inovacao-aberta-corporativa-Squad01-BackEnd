@@ -8,18 +8,37 @@ import { CreateUserDto } from '../auth/dto/createUserDTO';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { Roles } from 'src/auth/roles.decorator';
 import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { UploadedFile, UseInterceptors } from '@nestjs/common';
+import { CloudinaryService } from 'src/auth/cloudinary.service';
 
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
 @Controller('user')
 export class UserController {
-    constructor(private userService: UserService){}
+    constructor(private userService: UserService,
+        private cloudinary: CloudinaryService,){}
 
     @Post()
     @ApiOperation({summary: "Rota de criação de usuário"})
     @ApiResponse({status: 201, description: "Usuário criado com sucesso."})
     create(@Body() createUserDto: CreateUserDto){
         return this.userService.create(createUserDto)
+    }
+
+    @Post(':id/avatar')
+    @UseGuards(JwtAuthGuard)
+    @UseInterceptors(FileInterceptor('file'))
+    @ApiOperation({ summary: 'Faz upload do avatar do usuário' })
+    async uploadAvatar(
+        @Param('id') id: string,
+        @UploadedFile() file: Express.Multer.File,
+    ) {
+        // Faz o upload para o Cloudinary e obtém a URL
+        const { url } = await this.cloudinary.uploadImage(file.buffer);
+        
+        // Atualiza o usuário no banco de dados com a nova URL do avatar
+        return this.userService.update(id, { avatar: url });
     }
 
     @ApiOperation({summary: "Filtra usuários por empresa"})

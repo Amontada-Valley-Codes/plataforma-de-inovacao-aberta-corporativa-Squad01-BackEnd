@@ -23,4 +23,8 @@ export class CreateUserDto {
   @IsEnum(Role)
   @ApiProperty({ example: 'COMUM', enum: Role })
   role: Role; // USUARIO, AVALIADOR, GESTOR
+
+  @IsOptional()
+  @ApiProperty({ example: 'https://res.cloudinary.com/demo/image/upload/v1312461204/sample.jpg', required: false })
+  avatar?: string;
 }
