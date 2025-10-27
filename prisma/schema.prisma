@@ -153,7 +153,7 @@ model Evaluations {
   criteria    ModelCriteria[]
   comments    Comments[]
   ideaId      String
-  idea        Idea            @relation(fields: [ideaId], references: [id])
+  idea        Idea            @relation(fields: [ideaId], references: [id], onDelete: Cascade)
   evaluatorId String
   evaluator   User            @relation(fields: [evaluatorId], references: [id])
   createdAt   DateTime        @default(now())
