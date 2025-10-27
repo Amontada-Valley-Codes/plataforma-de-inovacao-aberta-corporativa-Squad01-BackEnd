@@ -49,19 +49,7 @@ export class AuthController {
   @ApiResponse({ status: 500, description: 'Erro interno do servidor.' })
   async register(@Body() dto: CreateUserDto, @Req() req, @UploadedFiles() files: { images?: Express.Multer.File[] }) {
     const user = req.user;
-    
-    const imgUrls = files.images
-      ? await Promise.all(
-        files.images.map(file => 
-          this.cloudinary.uploadImage(file.buffer)
-        ),
-      ) : []
-    
-    const dtoWithImages = {
-      ...dto,
-      avatar: imgUrls
-    };
-    return this.authService.register(dtoWithImages, user);
+    return this.authService.register(dto, user);
   }
 
   //------------------------------------------------------------------------------------------------------------------------------------//

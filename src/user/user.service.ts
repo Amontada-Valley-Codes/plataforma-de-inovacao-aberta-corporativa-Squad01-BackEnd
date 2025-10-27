@@ -94,7 +94,7 @@ export class UserService {
         return `Usuário ${user.name} removido da empresa com sucesso.`;
     }
 
-    async update(id: string, updateUserDto: UpdateUserDto) {
+async update(id: string, updateUserDto: UpdateUserDto) {
     const userExists = await this.prisma.user.findUnique({
       where: { id },
     });
@@ -103,27 +103,14 @@ export class UserService {
       throw new NotFoundException(`Usuário com ID ${id} não encontrado.`);
     }
 
-    // 💡 INÍCIO DA CORREÇÃO
-    // Construímos um novo objeto 'data' apenas com os campos que realmente
-    // foram enviados no corpo da requisição, ignorando os que são 'undefined'.
-    const dataToUpdate: Prisma.UserUpdateInput = {};
-
-    if (updateUserDto.name) dataToUpdate.name = updateUserDto.name;
-    if (updateUserDto.email) dataToUpdate.email = updateUserDto.email;
-    if (updateUserDto.password) dataToUpdate.password = updateUserDto.password; // Lembre-se de fazer o hash da senha se necessário
-    if (updateUserDto.role) dataToUpdate.role = updateUserDto.role;
-    // Note que 'companyId' não está aqui, então ele nunca será alterado por esta função.
-
-    if (Object.keys(dataToUpdate).length === 0) {
-        throw new BadRequestException('Nenhum dado válido para atualização foi fornecido.');
+    if (updateUserDto.password) {
+        updateUserDto.password = await hash(updateUserDto.password, 10);
     }
-    
-    // Usamos o novo objeto 'dataToUpdate' em vez do DTO completo.
+
     return this.prisma.user.update({
       where: { id },
-      data: dataToUpdate,
+      data: updateUserDto,
     });
-    // 💡 FIM DA CORREÇÃO
   }
 
 }

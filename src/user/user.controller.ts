@@ -1,6 +1,6 @@
 import { Controller, Delete, Get, Param, Post, Put, Req, UseGuards, Body } from '@nestjs/common';
 import { UserService } from './user.service';
-import { ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiResponse, ApiConsumes, ApiBody} from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { GestorGuard } from '../auth/gestor-auth.guard';
 import { AdminGuard } from '../auth/admin.guard';
@@ -26,20 +26,33 @@ export class UserController {
         return this.userService.create(createUserDto)
     }
 
+    // 💡 INÍCIO DO NOVO ENDPOINT PARA UPLOAD DE AVATAR
     @Post(':id/avatar')
-    @UseGuards(JwtAuthGuard)
-    @UseInterceptors(FileInterceptor('file'))
+    @UseInterceptors(FileInterceptor('file')) // 'file' é o nome do campo que o frontend enviará
+    @ApiConsumes('multipart/form-data')
     @ApiOperation({ summary: 'Faz upload do avatar do usuário' })
+    @ApiBody({
+        schema: {
+            type: 'object',
+            properties: {
+                file: {
+                    type: 'string',
+                    format: 'binary',
+                },
+            },
+        },
+    })
     async uploadAvatar(
         @Param('id') id: string,
         @UploadedFile() file: Express.Multer.File,
     ) {
-        // Faz o upload para o Cloudinary e obtém a URL
+        // 1. Faz o upload da imagem para o Cloudinary e obtém a URL
         const { url } = await this.cloudinary.uploadImage(file.buffer);
         
-        // Atualiza o usuário no banco de dados com a nova URL do avatar
+        // 2. Chama o serviço de atualização para salvar a URL do avatar no banco de dados
         return this.userService.update(id, { avatar: url });
     }
+    // 💡 FIM DO NOVO ENDPOINT
 
     @ApiOperation({summary: "Filtra usuários por empresa"})
     // @UseGuards(GestorGuard)
