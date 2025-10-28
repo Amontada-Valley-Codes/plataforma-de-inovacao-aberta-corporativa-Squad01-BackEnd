@@ -62,6 +62,7 @@ async login(data: LoginDto) {
       role: user.role,
       companyId: user.companyId,
       email: user.email,
+      avatarUrl: user.avatar,
     };
 
     // Remove a senha do objeto de usuário antes de retorná-lo
