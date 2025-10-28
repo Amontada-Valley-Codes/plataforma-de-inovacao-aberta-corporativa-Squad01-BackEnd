@@ -21,7 +21,7 @@ import { Roles } from 'src/auth/roles.decorator';
 import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
 
 
-  @UseGuards(JwtAuthGuard, RolesOrGuard)
+  
   @ApiBearerAuth()
   @Controller('invitations')
   export class InvitationsController {
@@ -29,6 +29,7 @@ import { RolesOrGuard } from 'src/auth/rolesOrGuard.guard';
     
     // Endpoint para enviar convite
     @Post()
+    @UseGuards(JwtAuthGuard, RolesOrGuard)
     @ApiOperation({ summary: 'Enviar convite para novo usuário' })
     @ApiConsumes('application/json')
     @ApiBody({ 
