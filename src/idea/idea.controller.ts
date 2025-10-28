@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards, Req } from '@nestjs/common';
 import { IdeaService } from './idea.service';
 import { CreateIdeaDto } from './dto/createIdeaDto';
 import { UpdateIdeaDto } from './dto/updateIdeaDto';
@@ -87,7 +87,3 @@ export class IdeaController {
     }
     // 💡 FIM DO NOVO ENDPOINT
 }
-function Req(): (target: IdeaController, propertyKey: "delete", parameterIndex: 1) => void {
-    throw new Error('Function not implemented.');
-}
-
