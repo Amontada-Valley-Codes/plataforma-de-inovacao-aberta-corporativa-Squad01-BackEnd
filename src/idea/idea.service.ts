@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException, Param } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, Param, ForbiddenException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateIdeaDto } from './dto/createIdeaDto';
@@ -92,14 +92,27 @@ export class IdeaService {
         return await this.prisma.idea.update({where: {id}, data})
     }
 
-    async delete(id: string){
-        const existing = await this.prisma.idea.findUnique({where: {id}})
+    async delete(id: string, userId: string, userRole: string) {
+        const idea = await this.prisma.idea.findUnique({
+            where: { id },
+        });
 
-        if(!existing){
-            throw new NotFoundException(`Ideia com id:${id} não encontrado.`)
+        if (!idea) {
+            throw new NotFoundException(`Ideia com ID ${id} não encontrada.`);
         }
 
-        return await this.prisma.idea.delete({where:{id}})
+        // Verifica se o usuário é o dono da ideia ou se tem a função de GESTOR/ADMIN
+        const isOwner = idea.authorId === userId;
+        const isManager = userRole === 'GESTOR' || userRole === 'ADMIN';
+
+        if (!isOwner && !isManager) {
+            throw new ForbiddenException('Você não tem permissão para excluir esta ideia.');
+        }
+
+        // Se a permissão for válida, deleta a ideia
+        return this.prisma.idea.delete({
+            where: { id },
+        });
     }
     
 }

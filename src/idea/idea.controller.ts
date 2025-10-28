@@ -77,13 +77,17 @@ export class IdeaController {
         return this.ideaService.update(id, data)
     }
      
-    @Delete(":id")
-    @UseGuards(RolesOrGuard)
-    @ApiOperation({summary: 'Deleta uma ideia pelo ID'})
-    @ApiResponse({status: 200, description: 'Ideia deletada com sucesso.'})
-    @ApiResponse({status: 404, description: 'Ideia não encontrada.'})
-    @ApiResponse({status: 500, description: 'Internal Server Error.'})
-    delete(@Param("id") id: string){
-        return this.ideaService.delete(id)
+    // 💡 INÍCIO DO NOVO ENDPOINT DELETE
+    @UseGuards(JwtAuthGuard) // Garante que o usuário está logado
+    @Delete(':id')
+    @ApiOperation({ summary: 'Deleta uma ideia pelo ID' })
+    delete(@Param('id') id: string, @Req() req) {
+        // Passa o ID da ideia e os dados do usuário para o serviço verificar a permissão
+        return this.ideaService.delete(id, req.user.id, req.user.role);
     }
+    // 💡 FIM DO NOVO ENDPOINT
 }
+function Req(): (target: IdeaController, propertyKey: "delete", parameterIndex: 1) => void {
+    throw new Error('Function not implemented.');
+}
+
