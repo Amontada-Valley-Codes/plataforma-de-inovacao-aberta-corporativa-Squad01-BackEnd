@@ -1,98 +1,85 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🏢 Plataforma de Inovação Aberta Corporativa
+<img src="./src/assets/co.inova.png" alt="Image" height="150" style="display: block; margin: 40px auto;">
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## 🧠 Sobre:
+>Plataforma web de inovação aberta voltada para corporações, com foco na
+gestão de desafios, captação de ideias e conexão com startups. A plataforma segui um funil estruturado de inovação e permitir o atendimento a
+múltiplas empresas.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## ⚙️ Funcionalidades principais:
 
-## Description
+- **Cadastro e gestão de empresas e startups**
+- **Convite de cadastro de usuários por email**
+- **Cadastro de desafios**
+- **Funil de Inovação para organização de ideias de um desafios**
+- **Workflow de conexão com startups**
+- **Área administrativa com dashboards e indicadores**
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 👨‍💻 Tecnologias utilizadas:
 
-## Project setup
+- **NestJs / NodeJs**
+- **PostgreSQL / Prisma (ORM)**
+- **Swagger / Class-Validator**
+- **Bcrypt / JWT**
+- **Docker-compose**
 
-```bash
-$ npm install
-```
+## 📋 Pré-Requisitos:
 
-## Compile and run the project
+- Antes de começar, você precisa ter instalado:
+- **[Node.js](https://nodejs.org/)**
 
-```bash
-# development
-$ npm run start
+- **[Docker Desktop](https://www.docker.com/products/docker-desktop/)**
 
-# watch mode
-$ npm run start:dev
+---
 
-# production mode
-$ npm run start:prod
-```
+- [Tutorial Node.Js](https://www.youtube.com/watch?v=-jft_9PlffQ)
 
-## Run tests
+- [Tutorial Docker](https://www.youtube.com/watch?v=WrV5N28Uh0o)
+
+## 📦 Instalação:
+
+**Iniciar o Projeto:**
+
+- Clone este repositório no git bash.
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://github.com/Amontada-Valley-Codes/plataforma-de-inovacao-aberta-corporativa-Squad01-BackEnd.git
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- Execute no terminal.
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm i
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 👨‍💻 Uso
 
-## Resources
+- Para configurar o ambiente de desenvolvimento e executar o projeto localmente, acesse o [Tutorial](./tutorial.md)
 
-Check out a few resources that may come in handy when working with NestJS:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## 🧰 Estrutura do Projeto
 
-## Support
+```bash 
+src/
+ ┣ auth/          # Autenticação e segurança (JWT + BCRYPT)
+ ┣ challenge/     # Gestão de desafios
+ ┣ comments/      # Gestão de comentários
+ ┣ companies/     # Gestão de empresas
+ ┣ connections/   # Conexão entre Startup e Empresas
+ ┣ evaluations/   # Avaliação de Ideias
+ ┣ idea/          # Gestão de Ideias
+ ┣ invitations/   # Envio de Cadastro dos membros da empresa
+ ┣ poc/           # Gestão da POC
+ ┣ prisma/        # Configurações e migrações do Prisma
+ ┣ scripts/       # Scripts de cadastro do admin e startups
+ ┣ startup/       # Gestão de startups
+ ┣ user/          # Gestão de usuários
+ ┣ app.module.ts
+ ┗ main.ts        # Ponto de entrada da aplicação
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```
 
-## Stay in touch
+## 👥 Equipe
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+| [<img src="https://avatars.githubusercontent.com/u/189528881?v=4"><br><strong>Amaral Neto</strong>](https://github.com/amaralneto10) | [<img src="https://avatars.githubusercontent.com/u/197404558?v=4"><br><strong>Bianca Lucas</strong>](https://github.com/bianca-lucas) | [<img src="https://avatars.githubusercontent.com/u/206602577?v=4"><br><strong>Felipe Carneiro</strong>](https://github.com/felipechaves10) | [<img src="https://avatars.githubusercontent.com/u/206603036?s=400&u=7b60aec9f3fb45a4cc5ddb653cc070bc1f20b869&v=4"><br><strong>Pedro Henrique</strong>](https://github.com/PedroMoreno07) |
+| :----------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
