@@ -1,5 +1,7 @@
 # 🏢 Plataforma de Inovação Aberta Corporativa
-<img src="./src/assets/co.inova.png" alt="Image" height="150" style="display: block; margin: 40px auto;">
+<p align="center">
+  <img src="src/assets/co.inova.png" alt="Book Platform Logo" width="300"/>
+</p>
 
 ## 🧠 Sobre:
 >Plataforma web de inovação aberta voltada para corporações, com foco na
